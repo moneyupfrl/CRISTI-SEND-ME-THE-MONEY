@@ -13,6 +13,13 @@ takeaways:
   - Start with the washer manual; cleaning cycles and approved products vary by model.
   - Clean accessible seals and dispensers, then run only the recommended maintenance cycle.
   - Never mix cleaning products, and call for service if odors or drainage problems persist.
+faqs:
+  - question: "Can I use bleach and vinegar together to clean a washing machine?"
+    answer: "No. Never mix bleach with vinegar, ammonia, or other cleaners; the combination can release hazardous fumes. Follow the washer manual and each product label."
+  - question: "How do I clean a front-load washer gasket?"
+    answer: "Turn the washer off, remove accessible lint with a soft cloth, and wipe the seal using the method in the owner's manual. Do not pull sharply or use tools that can puncture the rubber."
+  - question: "Why does my washer still smell after a cleaning cycle?"
+    answer: "A persistent odor may point to trapped water, a drain issue, incorrect installation, or a part needing service. Avoid adding stronger chemicals and contact a qualified technician if the smell continues."
 ---
 
 That sour washer smell usually means moisture and residue are hanging around the seal, dispenser, or drum. Clean the parts your manual says are user-accessible, then use the machine’s approved maintenance cycle. The right method depends on the model.

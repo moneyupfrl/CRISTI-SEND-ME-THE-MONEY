@@ -114,6 +114,53 @@ a {
   font-weight: 700;
 }
 
+.category-hub-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
+}
+
+.article-prose .article-related {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 2.25rem 0;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  padding: 1.15rem 1.35rem;
+}
+
+.article-prose .article-related p {
+  margin: 0;
+}
+
+.article-prose .article-related-label {
+  color: var(--accent);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.article-prose .article-related a {
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.article-prose .article-related span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.article-faq-item summary::marker {
+  color: var(--accent);
+}
+
 .editorial-rule {
   height: 1px;
   background: var(--line);

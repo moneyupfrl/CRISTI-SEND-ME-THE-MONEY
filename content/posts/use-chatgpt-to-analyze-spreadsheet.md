@@ -13,6 +13,13 @@ takeaways:
   - Remove confidential data and define one specific question before sharing a file.
   - Check data quality, calculation methods, units, and date ranges yourself.
   - Treat AI findings as leads to verify, not as conclusions or causal explanations.
+faqs:
+  - question: "Can ChatGPT analyze an Excel spreadsheet?"
+    answer: "Available file and analysis features depend on your account and can change. If permitted, share only a cleaned copy and independently verify calculations in the workbook."
+  - question: "Should I upload a work spreadsheet to ChatGPT?"
+    answer: "Check your organization's data policy and the account's approved privacy settings first. Remove personal, confidential, and regulated information that is not needed."
+  - question: "Can I trust ChatGPT's spreadsheet calculations?"
+    answer: "Treat results as a draft. Check filters, units, formulas, missing values, and sample calculations yourself before relying on or sharing a conclusion."
 ---
 
 Want to know which products changed most last quarter, or where a sheet has gaps? ChatGPT can help you plan the analysis, draft formulas, and summarize a small dataset. It can also misread a column or produce a confident wrong number, so verify every result in the workbook.

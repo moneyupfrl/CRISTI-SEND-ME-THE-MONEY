@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { ArticleBrowser } from "@/components/article-browser";
 import { ArticleCover } from "@/components/article-cover";
+import { CATEGORY_HUBS } from "@/lib/categories";
 import { getAllPosts } from "@/lib/posts";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -53,6 +54,21 @@ export default function HomePage() {
           <span>Start anywhere.</span>
         </div>
       </section>
+      <nav aria-label="Explore topic guides" className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5" id="topic-hubs">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">Browse by topic</span>
+        <div className="flex flex-wrap gap-2">
+          {CATEGORY_HUBS.map((hub) => (
+            <Link
+              className="category-pill transition hover:brightness-95"
+              data-category={hub.category}
+              href={`/category/${hub.slug}`}
+              key={hub.slug}
+            >
+              {hub.category}
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       {featured && (
         <section aria-labelledby="featured-heading" className="mt-14 sm:mt-20">

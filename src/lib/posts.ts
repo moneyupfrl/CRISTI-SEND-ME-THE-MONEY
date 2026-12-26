@@ -22,10 +22,28 @@ export type PostSummary = {
 };
 
 export type Heading = { id: string; text: string };
-export type Post = PostSummary & { content: string; headings: Heading[] };
+export type FAQ = { question: string; answer: string };
+export type Post = PostSummary & {
+  content: string;
+  headings: Heading[];
+  faqs?: FAQ[];
+};
 
 function isCategory(value: unknown): value is Category {
   return typeof value === "string" && CATEGORIES.includes(value as Category);
+}
+
+function isFAQ(value: unknown): value is FAQ {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "question" in value &&
+    "answer" in value &&
+    typeof value.question === "string" &&
+    value.question.trim().length > 0 &&
+    typeof value.answer === "string" &&
+    value.answer.trim().length > 0
+  );
 }
 
 function getPostFiles() {
@@ -36,6 +54,15 @@ function getPostData(fileName: string) {
   const source = fs.readFileSync(path.join(postsDirectory, fileName), "utf8");
   const { data, content } = matter(source);
   const slug = path.basename(fileName, ".md");
+  const rawFaqs: unknown = data.faqs;
+  let faqs: FAQ[] | undefined;
+
+  if (rawFaqs !== undefined) {
+    if (!Array.isArray(rawFaqs) || !rawFaqs.every(isFAQ)) {
+      throw new Error(`Invalid FAQ frontmatter in ${fileName}`);
+    }
+    faqs = rawFaqs.filter(isFAQ);
+  }
 
   if (
     typeof data.title !== "string" ||
@@ -56,6 +83,7 @@ function getPostData(fileName: string) {
   const words = content.trim().split(/\s+/).filter(Boolean).length;
   return {
     source: content,
+    faqs,
     post: {
       title: data.title,
       description: data.description,
@@ -85,6 +113,40 @@ function slugifyHeading(text: string) {
     .replace(/\s+/g, "-");
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function injectRelatedGuide(content: string, post: PostSummary) {
+  const peers = getAllPosts()
+    .filter((candidate) => candidate.category === post.category)
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+  if (peers.length < 2) return content;
+
+  const currentIndex = peers.findIndex((candidate) => candidate.slug === post.slug);
+  if (currentIndex < 0) return content;
+
+  const related = peers[(currentIndex + 1) % peers.length];
+  const callout = [
+    '<aside class="article-related">',
+    '<p class="article-related-label">Read next · Related guide</p>',
+    `<a href="/blog/${encodeURIComponent(related.slug)}">${escapeHtml(related.title)}</a>`,
+    `<span>More practical guides in ${escapeHtml(post.category)}</span>`,
+    "</aside>",
+  ].join("");
+  const paragraphEnds = [...content.matchAll(/<\/p>/g)];
+  if (paragraphEnds.length === 0) return `${content}${callout}`;
+
+  const midpoint = paragraphEnds[Math.floor(paragraphEnds.length / 2)];
+  const insertionPoint = (midpoint.index ?? 0) + midpoint[0].length;
+  return `${content.slice(0, insertionPoint)}${callout}${content.slice(insertionPoint)}`;
+}
+
 export function getAllPosts(): PostSummary[] {
   return getPostFiles()
     .map((file) => getPostData(file).post)
@@ -98,7 +160,7 @@ export function getPostSlugs() {
 export async function getPostBySlug(slug: string): Promise<Post | undefined> {
   const fileName = `${slug}.md`;
   if (!getPostFiles().includes(fileName)) return undefined;
-  const { post, source } = getPostData(fileName);
+  const { post, source, faqs } = getPostData(fileName);
   const tree = remark().parse(source);
   const headings: Heading[] = [];
 
@@ -111,16 +173,21 @@ export async function getPostBySlug(slug: string): Promise<Post | undefined> {
 
   let headingIndex = 0;
   const rendered = await remark().use(remarkHtml).process(source);
-  const content = String(rendered).replace(/<h2>(.*?)<\/h2>/g, (match, text: string) => {
+  const contentWithHeadings = String(rendered).replace(/<h2>(.*?)<\/h2>/g, (match, text: string) => {
     const heading = headings[headingIndex++];
     return heading ? `<h2 id="${heading.id}">${text}</h2>` : match;
   });
+  const content = injectRelatedGuide(contentWithHeadings, post);
 
-  return { ...post, content, headings };
+  return { ...post, content, headings, faqs };
 }
 
 export function getRelatedPosts(slug: string, category: Category, limit = 3) {
   return getAllPosts()
     .filter((post) => post.slug !== slug && post.category === category)
     .slice(0, limit);
+}
+
+export function getPostsByCategory(category: Category) {
+  return getAllPosts().filter((post) => post.category === category);
 }

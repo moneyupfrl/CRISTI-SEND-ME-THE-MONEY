@@ -13,6 +13,13 @@ takeaways:
   - Separate confirmed decisions from proposals and unresolved questions.
   - Check your organization's rules before sharing notes with an AI service.
   - Verify each owner, deadline, and claim against the original notes.
+faqs:
+  - question: "What should an AI meeting summary include?"
+    answer: "Include the meeting purpose, confirmed decisions, action items with owners and due dates when stated, and unresolved questions. Keep proposals separate from decisions."
+  - question: "Is it safe to upload meeting notes to an AI tool?"
+    answer: "Only if your organization's policy and the tool's data settings permit it. Remove unnecessary personal or confidential details and use an approved service for sensitive notes."
+  - question: "How do I check an AI-generated meeting recap?"
+    answer: "Compare each decision, owner, and deadline with the source notes. Mark missing details as unspecified and ask participants to clarify conflicts rather than letting the model guess."
 ---
 
 Rough notes are easy to misread later: a name beside a task, a half-finished sentence, a decision that was obvious in the room. An AI assistant can organize them into a recap, but it cannot know what the group meant unless the notes say so. Your job is to preserve what was agreed, what is still open, and who owns the next step.

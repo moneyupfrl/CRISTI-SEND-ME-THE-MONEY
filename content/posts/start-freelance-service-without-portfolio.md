@@ -13,6 +13,13 @@ takeaways:
   - Choose one service with a clear deliverable, scope, and buyer.
   - Create labeled sample work instead of inventing clients or testimonials.
   - Agree on payment, revisions, deadlines, and ownership before starting.
+faqs:
+  - question: "Can I get freelance clients without a portfolio?"
+    answer: "Yes. Create a few self-directed samples that demonstrate the service, label them honestly, and describe exactly what a paid project includes."
+  - question: "How many samples should a new freelancer make?"
+    answer: "Two or three focused examples are usually enough to show range and consistency. Make them relevant to the service you offer rather than building a large, unrelated gallery."
+  - question: "Should I do free work to get my first client?"
+    answer: "Avoid open-ended unpaid work. If a small sample is necessary, agree on a clear time limit and how it can be used; otherwise use fictional or self-directed examples."
 ---
 
 No portfolio yet? You can still show a client what you can do. Pick a specific service, make a few clearly labeled sample projects, and spell out what a paid engagement includes. Do not invent past clients or give away unlimited work to fill the gap.

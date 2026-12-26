@@ -13,6 +13,13 @@ takeaways:
   - Lower render distance and disable shaders before changing advanced settings.
   - Check power mode, airflow, temperature, and which graphics processor Minecraft uses.
   - Test in the same world and restore settings that make play worse.
+faqs:
+  - question: "What Minecraft setting should I lower first for more FPS?"
+    answer: "Try lowering render distance first, then temporarily disable shaders and high-resolution resource packs. Test in the same world after each change because performance depends on your laptop and game version."
+  - question: "Does giving Minecraft more RAM increase FPS?"
+    answer: "Not by itself. Too little memory can cause stutters, but assigning more than the game needs can waste memory or contribute to pauses. Use a modest allocation recommended for your version or modpack."
+  - question: "Why does Minecraft slow down after a few minutes on my laptop?"
+    answer: "Heat or a restrictive power mode may cause the processor to slow down. Keep vents clear, play on a hard surface, and compare performance while plugged in if the manufacturer recommends it."
 ---
 
 A laptop can run Minecraft smoothly in one world and struggle in another. Render distance, shaders, heat, power mode, and which graphics processor the game uses are common causes—and most can be checked before you shop for hardware.

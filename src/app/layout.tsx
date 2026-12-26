@@ -59,6 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 </p>
                 <nav aria-label="Main navigation" className="flex items-center gap-4 text-sm font-semibold sm:gap-8">
                   <Link className="focus-ring rounded hover:text-[var(--accent)]" href="/#latest-heading">Guides</Link>
+                  <Link className="focus-ring rounded hover:text-[var(--accent)]" href="/#topic-hubs">Topics</Link>
                   <Link className="focus-ring rounded hover:text-[var(--accent)]" href="/about">Our standards</Link>
                   <Link className="focus-ring rounded hover:text-[var(--accent)]" href="/contact">Contact</Link>
                 </nav>

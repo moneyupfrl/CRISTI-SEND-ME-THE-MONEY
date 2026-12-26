@@ -13,6 +13,13 @@ takeaways:
   - Validate a narrow buyer problem before spending weeks building a product.
   - Test the download, explain exactly what buyers get, and price in all real costs.
   - Treat a digital download as a small business, not a promise of passive income.
+faqs:
+  - question: "What is a good first digital download to sell?"
+    answer: "Start with a small resource that solves a specific problem for a defined buyer, such as a tested worksheet or focused template. Validate interest before building a large bundle."
+  - question: "How should I price a digital download?"
+    answer: "Compare the buyer's outcome and alternatives, then account for platform and payment fees, discounts, refunds, taxes, and support time. Recheck the margin after real sales."
+  - question: "Are digital downloads passive income?"
+    answer: "Not automatically. Delivery can be automated, but product research, marketing, customer support, refunds, and updates still take work, and sales are not guaranteed."
 ---
 
 Templates, worksheets, design assets, and printables are easy to deliver more than once. They are not effortless income: a useful product still takes research, testing, marketing, support, and updates. Start with one buyer and one problem, then check whether people want the solution before building the full version.

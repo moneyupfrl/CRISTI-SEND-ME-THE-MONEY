@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArticleCover } from "@/components/article-cover";
 import { PostCard } from "@/components/post-card";
 import { ReadingProgress } from "@/components/reading-progress";
+import { getCategoryHubForCategory } from "@/lib/categories";
 import { getPostBySlug, getPostSlugs, getRelatedPosts } from "@/lib/posts";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPostBySlug(slug);
   if (!post) return {};
   const url = `${SITE_URL}/blog/${post.slug}`;
+  const imageUrl = `${url}/opengraph-image`;
   return {
     title: post.title,
     description: post.description,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: SITE_NAME,
       title: post.title,
       description: post.description,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: post.title }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: post.title }],
       publishedTime: new Date(`${post.date}T12:00:00Z`).toISOString(),
       tags: post.keywords,
     },
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: ["/opengraph-image"],
+      images: [imageUrl],
     },
   };
 }
@@ -60,19 +62,54 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const related = getRelatedPosts(post.slug, post.category);
+  const categoryHub = getCategoryHubForCategory(post.category);
+  const articleUrl = `${SITE_URL}/blog/${post.slug}`;
+  const breadcrumbItems = [
+    { name: "Home", item: SITE_URL },
+    ...(categoryHub
+      ? [{ name: post.category, item: `${SITE_URL}/category/${categoryHub.slug}` }]
+      : []),
+    { name: post.title, item: articleUrl },
+  ];
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    dateModified: post.date,
-    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${post.slug}` },
-    keywords: post.keywords.join(", "),
-    articleSection: post.category,
-    wordCount: post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length,
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        dateModified: post.date,
+        author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+        keywords: post.keywords.join(", "),
+        articleSection: post.category,
+        wordCount: post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbItems.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          item: item.item,
+        })),
+      },
+      ...(post.faqs?.length
+        ? [{
+            "@type": "FAQPage",
+            mainEntity: post.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.answer,
+              },
+            })),
+          }]
+        : []),
+    ],
   };
 
   return (
@@ -140,6 +177,23 @@ export default async function BlogPostPage({ params }: Props) {
         )}
       </div>
       <div className="prose prose-lg article-prose mx-auto mt-10 max-w-3xl" dangerouslySetInnerHTML={{ __html: post.content }} />
+      {post.faqs && post.faqs.length > 0 && (
+        <section aria-labelledby="faq-heading" className="article-faq mx-auto mt-14 max-w-3xl">
+          <div className="editorial-rule mb-6" />
+          <p className="eyebrow">Good questions</p>
+          <h2 className="editorial-title mt-2 text-3xl font-bold" id="faq-heading">
+            Frequently asked questions
+          </h2>
+          <div className="mt-5 divide-y divide-[var(--line)]">
+            {post.faqs.map((faq) => (
+              <details className="article-faq-item py-4" key={faq.question}>
+                <summary className="cursor-pointer font-semibold leading-6">{faq.question}</summary>
+                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-16 border-t border-[var(--line)] pt-10">
           <div className="flex items-end justify-between gap-4">

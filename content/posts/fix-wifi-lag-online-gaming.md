@@ -13,6 +13,13 @@ takeaways:
   - A fast download result does not rule out high ping, jitter, or packet loss.
   - Compare the same game on Wi-Fi and Ethernet to isolate wireless trouble.
   - Change one setting at a time and use official router and game guidance.
+faqs:
+  - question: "Why is my game lagging when my internet speed is fast?"
+    answer: "Speed tests mainly describe throughput and a route to the test server. High ping, jitter, packet loss, Wi-Fi interference, congestion, or a distant game server can still make a match feel delayed."
+  - question: "Does Ethernet reduce gaming ping?"
+    answer: "Ethernet can remove Wi-Fi interference and weak signal as causes, but it cannot fix congestion elsewhere or a distant game server. Compare wired and wireless play under similar conditions."
+  - question: "Should I use a ping booster or disable my firewall?"
+    answer: "Avoid both as routine fixes. Many booster apps cannot improve the route, and disabling security protections creates risk. Use official game and router diagnostics instead."
 ---
 
 A speed-test number will not tell you why a match stutters. Ping, jitter, packet loss, Wi-Fi interference, and the route to a game server all matter—and each points to a different fix.
