@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ArticleCover } from "@/components/article-cover";
 import { PostCard } from "@/components/post-card";
@@ -119,8 +119,9 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         type="application/ld+json"
       />
-      <Link className="focus-ring inline-flex items-center gap-2 rounded text-sm font-medium text-[var(--muted)] hover:text-[var(--accent)]" href="/">
-        <ArrowLeft aria-hidden="true" size={16} /> All articles
+      <Link className="back-home-button mb-5" href="/">
+        <ArrowLeft aria-hidden="true" size={17} />
+        <span>Back to Home</span>
       </Link>
       <div className="article-hero-frame mt-5 overflow-hidden rounded-3xl">
         <ArticleCover
@@ -208,13 +209,18 @@ export default async function BlogPostPage({ params }: Props) {
         <section aria-labelledby="related-heading" className="mt-16 border-t border-[var(--line)] pt-10">
           <div className="flex items-end justify-between gap-4">
             <div><p className="eyebrow">Keep exploring</p><h2 id="related-heading" className="mt-2 font-geometric text-3xl font-bold">More in {post.category}</h2></div>
-            <Link className="focus-ring hidden items-center gap-1 rounded text-sm font-semibold text-[var(--accent)] sm:inline-flex" href="/#latest-heading">All articles <ArrowUpRight size={15} /></Link>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => <PostCard key={item.slug} post={item} />)}
           </div>
         </section>
       )}
+      <div className="mt-12 border-t border-[var(--line)] pt-8">
+        <Link className="back-home-button" href="/">
+          <ArrowLeft aria-hidden="true" size={17} />
+          <span>Back to Home</span>
+        </Link>
+      </div>
     </article>
   );
 }

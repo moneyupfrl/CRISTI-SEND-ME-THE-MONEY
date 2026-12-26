@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { PostCard } from "@/components/post-card";
 import { CATEGORY_HUBS, getCategoryHub } from "@/lib/categories";
@@ -44,6 +46,10 @@ export default async function CategoryPage({ params }: Props) {
   const posts = getPostsByCategory(hub.category);
   return (
     <div className="pb-14 pt-10 sm:pt-16">
+      <Link className="back-home-button mb-8" href="/">
+        <ArrowLeft aria-hidden="true" size={17} />
+        <span>Back to Home</span>
+      </Link>
       <header className="category-hub-header">
         <p className="eyebrow">BrainPower / {hub.category}</p>
         <h1 className="editorial-title mt-5 max-w-4xl text-5xl font-bold leading-[1.02] tracking-[-0.05em] sm:text-7xl">

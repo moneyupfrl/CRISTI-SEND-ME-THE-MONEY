@@ -194,6 +194,39 @@ a {
   padding-bottom: 2rem;
 }
 
+.back-home-button {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid var(--slate);
+  border-radius: 9999px;
+  background: var(--slate);
+  padding: 0.72rem 1.15rem;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(17, 27, 43, 0.16);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.back-home-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 9px 20px rgba(17, 27, 43, 0.2);
+}
+
+.back-home-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 56%, transparent);
+  outline-offset: 3px;
+}
+
 .article-library {
   border-top: 1px solid var(--line);
   padding-top: 2.25rem;
