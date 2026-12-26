@@ -3,25 +3,25 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f8fb;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #647087;
-  --line: #e4e8f0;
-  --accent: #5546e8;
-  --accent-soft: #eeecff;
+  --background: #f3f0e9;
+  --surface: #fffdf8;
+  --text: #201f1b;
+  --muted: #69665f;
+  --line: #d9d4c9;
+  --accent: #c84227;
+  --accent-soft: #f4e3d9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --background: #0e1220;
-    --surface: #151b2c;
-    --text: #eef1fa;
-    --muted: #a4aec4;
-    --line: #283148;
-    --accent: #9b91ff;
-    --accent-soft: #282443;
+    --background: #151714;
+    --surface: #1d201c;
+    --text: #f1eee5;
+    --muted: #b6b5aa;
+    --line: #383b34;
+    --accent: #ff886a;
+    --accent-soft: #392922;
   }
 }
 
@@ -34,9 +34,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 82% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 34rem),
-    var(--background);
+  background-color: var(--background);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -47,26 +45,242 @@ a {
 
 .focus-ring:focus-visible,
 .filter-button:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
   outline-offset: 3px;
+}
+
+.editorial-title {
+  font-family: Georgia, "Times New Roman", serif;
+  text-wrap: balance;
 }
 
 .eyebrow {
   color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
-.category-pill {
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
-  border-radius: 9999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 0.35rem 0.7rem;
-  font-size: 0.72rem;
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.site-ribbon {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0;
+  color: var(--muted);
+  font-size: 0.62rem;
   font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.home-intro {
+  display: flex;
+  min-height: 23rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
+}
+
+.home-index {
+  min-width: 10rem;
+  border-left: 1px solid var(--line);
+  padding: 0.4rem 0 0.4rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.home-index span {
+  display: block;
+}
+
+.home-index span:first-child {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.editorial-rule {
+  height: 1px;
+  background: var(--line);
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--badge-line, color-mix(in srgb, var(--accent) 35%, var(--line)));
+  border-radius: 9999px;
+  background: var(--badge-bg, var(--accent-soft));
+  color: var(--badge-text, var(--accent));
+  padding: 0.34rem 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.category-pill[data-category="AI & Tech"] {
+  --badge-bg: #f6e1d6;
+  --badge-text: #9c321c;
+  --badge-line: #e9b9a5;
+}
+
+.category-pill[data-category="Make Money"] {
+  --badge-bg: #e2ebd8;
+  --badge-text: #3c622e;
+  --badge-line: #b5c9a5;
+}
+
+.category-pill[data-category="Gaming"] {
+  --badge-bg: #e2e8fa;
+  --badge-text: #344b9a;
+  --badge-line: #b8c5ed;
+}
+
+.category-pill[data-category="How-To"] {
+  --badge-bg: #f2ebcf;
+  --badge-text: #78611a;
+  --badge-line: #ddce8e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .category-pill[data-category="AI & Tech"] {
+    --badge-bg: #462b22;
+    --badge-text: #ffab8b;
+    --badge-line: #764837;
+  }
+
+  .category-pill[data-category="Make Money"] {
+    --badge-bg: #293a26;
+    --badge-text: #b8d5a5;
+    --badge-line: #45623e;
+  }
+
+  .category-pill[data-category="Gaming"] {
+    --badge-bg: #272e4a;
+    --badge-text: #b3c2ff;
+    --badge-line: #424e7c;
+  }
+
+  .category-pill[data-category="How-To"] {
+    --badge-bg: #3a3522;
+    --badge-text: #e8d68b;
+    --badge-line: #665b32;
+  }
+}
+
+.article-cover {
+  --cover-ground: #f0c55e;
+  --cover-line: #23221c;
+  --cover-pop: #d74428;
+  --cover-shape: #e7e2d4;
+  --cover-ink: #201f1b;
+  aspect-ratio: 1.68 / 1;
+  overflow: hidden;
+  background: var(--cover-ground);
+}
+
+.article-cover[data-category="AI & Tech"] {
+  --cover-ground: #df6346;
+  --cover-line: #2c2922;
+  --cover-pop: #f4d28e;
+  --cover-shape: #23594e;
+  --cover-ink: #fff1d2;
+}
+
+.article-cover[data-category="Make Money"] {
+  --cover-ground: #244b3e;
+  --cover-line: #dce5c7;
+  --cover-pop: #e8c44e;
+  --cover-shape: #f1e8d2;
+  --cover-ink: #f8f2df;
+}
+
+.article-cover[data-category="Gaming"] {
+  --cover-ground: #293c79;
+  --cover-line: #e1e6ff;
+  --cover-pop: #d7ed66;
+  --cover-shape: #dc6548;
+  --cover-ink: #f4f3e8;
+}
+
+.article-cover[data-category="How-To"] {
+  --cover-ground: #dfbc4c;
+  --cover-line: #29251d;
+  --cover-pop: #f6ead0;
+  --cover-shape: #c5462e;
+  --cover-ink: #27231d;
+}
+
+.article-cover--feature {
+  aspect-ratio: 1.48 / 1;
+  height: 100%;
+  min-height: 18rem;
+}
+
+.editorial-rail,
+.bookmark-card,
+.takeaways-card,
+.contents-card,
+.byline-card,
+.standards-card {
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  padding: 1.25rem;
+}
+
+.bookmark-card {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+
+.takeaways-card {
+  border-top: 3px solid var(--accent);
+}
+
+.contents-card {
+  background: transparent;
+}
+
+.byline-card {
+  border-radius: 0.45rem;
+  padding: 1rem 1.25rem;
+}
+
+.standards-card {
+  align-self: start;
+  border-top: 3px solid var(--accent);
+}
+
+.reading-progress {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  height: 3px;
+  background: color-mix(in srgb, var(--line) 75%, transparent);
+  pointer-events: none;
+}
+
+.reading-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: var(--accent);
 }
 
 .prose {
@@ -83,6 +297,45 @@ a {
   --tw-prose-pre-bg: var(--surface);
 }
 
+.article-prose h2 {
+  margin-top: 2.4em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65em;
+  letter-spacing: -0.025em;
+}
+
+.article-prose blockquote {
+  margin-left: 0;
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  padding: 1rem 1.25rem;
+  font-style: normal;
+}
+
+.article-prose blockquote p::before,
+.article-prose blockquote p::after {
+  content: none;
+}
+
+.article-prose a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+
 ::selection {
-  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+@media (max-width: 639px) {
+  .home-intro {
+    min-height: auto;
+    padding-bottom: 1.5rem;
+  }
+
+  .article-cover--feature {
+    min-height: 13rem;
+  }
 }

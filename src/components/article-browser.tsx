@@ -1,12 +1,18 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { PostCard } from "@/components/post-card";
 import type { PostSummary } from "@/lib/posts";
 import { CATEGORIES } from "@/lib/site";
 
 const filters = ["All", ...CATEGORIES] as const;
+const quickPickSlugs = [
+  "use-chatgpt-to-analyze-spreadsheet",
+  "fix-wifi-lag-online-gaming",
+  "start-freelance-service-without-portfolio",
+];
 
 export function ArticleBrowser({
   posts,
@@ -31,23 +37,27 @@ export function ArticleBrowser({
       return matchesCategory && matchesQuery && !isFeaturedDefault;
     });
   }, [category, featuredSlug, posts, query]);
+  const quickPicks = quickPickSlugs
+    .map((slug) => posts.find((post) => post.slug === slug))
+    .filter((post): post is PostSummary => post !== undefined);
 
   return (
-    <section aria-labelledby="latest-heading" className="mt-14">
+    <section aria-labelledby="latest-heading" className="mt-20">
+      <div className="editorial-rule mb-6" />
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="eyebrow">Explore the library</p>
-          <h2 id="latest-heading" className="mt-2 text-3xl font-bold tracking-tight">
-            Latest articles
+          <p className="eyebrow">From the field guide</p>
+          <h2 id="latest-heading" className="mt-2 font-serif text-4xl font-bold tracking-tight">
+            The useful reading list
           </h2>
         </div>
-        <label className="search-box flex w-full items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 md:max-w-sm">
+        <label className="search-box flex w-full items-center gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-3 md:max-w-sm">
           <Search aria-hidden="true" size={18} className="shrink-0 text-[var(--muted)]" />
           <span className="sr-only">Search articles</span>
           <input
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--muted)]"
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search guides and topics..."
+            placeholder="Search a question or topic"
             type="search"
             value={query}
           />
@@ -69,7 +79,7 @@ export function ArticleBrowser({
             aria-pressed={category === filter}
             className={`filter-button rounded-full border px-4 py-2 text-sm transition ${
               category === filter
-                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                ? "border-[var(--text)] bg-[var(--text)] text-[var(--background)]"
                 : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]"
             }`}
             key={filter}
@@ -80,15 +90,51 @@ export function ArticleBrowser({
           </button>
         ))}
       </div>
-      {visiblePosts.length ? (
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visiblePosts.map((post) => <PostCard key={post.slug} post={post} />)}
+
+      <div className="mt-8 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <div>
+          {visiblePosts.length ? (
+            <div className="grid gap-5 sm:grid-cols-2">
+              {visiblePosts.map((post) => <PostCard key={post.slug} post={post} />)}
+            </div>
+          ) : (
+            <p className="rounded-xl border border-dashed border-[var(--line)] p-8 text-center text-[var(--muted)]">
+              No articles match that search. Try another keyword or category.
+            </p>
+          )}
         </div>
-      ) : (
-        <p className="mt-8 rounded-xl border border-dashed border-[var(--line)] p-8 text-center text-[var(--muted)]">
-          No articles match that search. Try another keyword or category.
-        </p>
-      )}
+
+        <aside aria-label="Reader picks" className="space-y-5">
+          <section className="editorial-rail">
+            <p className="eyebrow">The practical desk</p>
+            <h3 className="mt-2 font-serif text-2xl font-bold">Start with a good question.</h3>
+            <ol className="mt-5 divide-y divide-[var(--line)]">
+              {quickPicks.map((post, index) => (
+                <li className="py-4 first:pt-0 last:pb-0" key={post.slug}>
+                  <Link className="focus-ring group flex gap-3 rounded" href={`/blog/${post.slug}`}>
+                    <span className="font-serif text-xl font-bold text-[var(--accent)]">
+                      0{index + 1}
+                    </span>
+                    <span className="text-sm font-semibold leading-5 group-hover:text-[var(--accent)]">
+                      {post.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section className="bookmark-card">
+            <p className="eyebrow">A note for later</p>
+            <h3 className="mt-2 font-serif text-2xl font-bold">Keep a clear answer close.</h3>
+            <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+              Bookmark BrainPower for the next time a real-life question sends you searching.
+            </p>
+            <Link className="focus-ring mt-5 inline-flex rounded border-b border-[var(--accent)] pb-1 text-sm font-bold text-[var(--accent)]" href="/about">
+              How we make our guides
+            </Link>
+          </section>
+        </aside>
+      </div>
     </section>
   );
 }

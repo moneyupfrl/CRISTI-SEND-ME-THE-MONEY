@@ -3,24 +3,43 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About BrainPower",
-  description: "Meet BrainPower: clear, practical guides for technology, earning, gaming, and everyday questions.",
+  description: "BrainPower is an independent digital publication for practical answers, careful reporting, and useful guides.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-3xl py-16 sm:py-24">
-      <p className="eyebrow">About us</p>
-      <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">Useful knowledge, without the noise.</h1>
-      <div className="prose prose-lg mt-8 max-w-none">
-        <p>BrainPower is an independent digital magazine for curious people who want to make better decisions and get more from their time online.</p>
-        <h2>What you will find here</h2>
-        <p>Our editors publish approachable explainers and step-by-step guides across AI and technology, making money, gaming, and practical how-to topics. We aim to answer the question you actually searched for, explain the tradeoffs, and give you a clear next step.</p>
-        <h2>How we work</h2>
-        <p>We value clarity, usefulness, and honest context. Recommendations should be understandable, instructions should be actionable, and readers should be able to judge when advice fits their situation. Tools and services change, so we review content and update details when it makes a meaningful difference.</p>
-        <p>BrainPower is an informational publication, not financial, legal, or professional advice. Your circumstances matter: verify important details and consult a qualified professional when needed.</p>
-        <h2>Get in touch</h2>
-        <p>Have a correction, a question, or an idea for a guide? We would love to hear from you on our <Link href="/contact">contact page</Link>.</p>
+    <article className="mx-auto max-w-4xl py-12 sm:py-20">
+      <p className="eyebrow">The publication</p>
+      <h1 className="editorial-title mt-4 max-w-3xl text-5xl font-bold leading-[1.02] tracking-[-0.05em] sm:text-7xl">
+        Useful knowledge. Clear standards. No noise.
+      </h1>
+      <p className="mt-7 max-w-2xl text-xl leading-8 text-[var(--muted)]">
+        BrainPower is an independent digital publication for people who want a straight answer and a sensible next step.
+      </p>
+      <div className="about-grid mt-12 grid gap-8 md:grid-cols-[minmax(0,1fr)_17rem]">
+        <div className="prose prose-lg max-w-none">
+          <h2>What we publish</h2>
+          <p>Our guides cover technology, AI, earning online, gaming, and the practical problems that interrupt an ordinary day. We explain what to do, why it may work, what can go wrong, and when a task is better left to a qualified professional.</p>
+          <h2>Our editorial standards</h2>
+          <p>We start with the reader&apos;s actual question. Instructions should be specific enough to follow, claims should be proportionate to the evidence, and limitations should appear where they matter—not hidden at the end. When advice depends on a device, version, location, or account, we say so.</p>
+          <p>We prefer official documentation and primary sources for changing product details. We distinguish a useful suggestion from a guarantee, and we do not present generated text as proof. AI can help organize information; the editorial team remains responsible for what we publish.</p>
+          <h2>Corrections and updates</h2>
+          <p>Tools, rules, and interfaces change. We review guides when a meaningful update affects their accuracy or usefulness. If you spot a mistake or an unclear step, tell us what you found and where; we will investigate and correct it when warranted.</p>
+          <h2>Useful, not overconfident</h2>
+          <p>BrainPower provides general information, not financial, legal, medical, or other professional advice. Important decisions depend on your circumstances. Check current requirements and consult a qualified professional when the stakes call for it.</p>
+          <h2>Talk to the editors</h2>
+          <p>Send a correction, question, or idea for a guide through our <Link href="/contact">contact page</Link>. Specific feedback helps us make the next version better.</p>
+        </div>
+        <aside className="standards-card">
+          <p className="eyebrow">The BrainPower test</p>
+          <ul className="mt-4 space-y-4 text-sm leading-6">
+            <li><strong>Clear:</strong> Can a reader tell what to do next?</li>
+            <li><strong>Grounded:</strong> Can changing claims be checked against a reliable source?</li>
+            <li><strong>Honest:</strong> Are tradeoffs, limits, and risks visible?</li>
+            <li><strong>Useful:</strong> Does the advice solve a real problem without unnecessary steps?</li>
+          </ul>
+        </aside>
       </div>
     </article>
   );

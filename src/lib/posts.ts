@@ -17,6 +17,7 @@ export type PostSummary = {
   category: Category;
   slug: string;
   keywords: string[];
+  keyTakeaways: string[];
   readingTime: number;
 };
 
@@ -44,7 +45,10 @@ function getPostData(fileName: string) {
     data.slug !== slug ||
     !isCategory(data.category) ||
     !Array.isArray(data.keywords) ||
-    !data.keywords.every((keyword: unknown) => typeof keyword === "string")
+    !data.keywords.every((keyword: unknown) => typeof keyword === "string") ||
+    !Array.isArray(data.takeaways) ||
+    data.takeaways.length < 3 ||
+    !data.takeaways.every((takeaway: unknown) => typeof takeaway === "string")
   ) {
     throw new Error(`Invalid required frontmatter in ${fileName}`);
   }
@@ -59,6 +63,7 @@ function getPostData(fileName: string) {
       category: data.category,
       slug,
       keywords: data.keywords,
+      keyTakeaways: data.takeaways,
       readingTime: Math.max(1, Math.ceil(words / wordsPerMinute)),
     } satisfies PostSummary,
   };

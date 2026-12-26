@@ -1,6 +1,6 @@
 export const SITE_NAME = "BrainPower";
 export const SITE_DESCRIPTION =
-  "Practical, clear guides on AI, technology, making money, gaming, and the everyday how-tos that help you do more.";
+  "An independent publication for practical answers, clear tool guides, and step-by-step help across work, tech, money, and home.";
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://brainpower-virid.vercel.app"
 ).replace(/\/+$/, "");

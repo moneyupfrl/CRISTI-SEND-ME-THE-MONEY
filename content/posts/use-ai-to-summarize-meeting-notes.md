@@ -9,31 +9,35 @@ keywords:
   - AI meeting notes prompt
   - meeting action items
   - meeting summary template
+takeaways:
+  - Separate confirmed decisions from proposals and unresolved questions.
+  - Check your organization's rules before sharing notes with an AI service.
+  - Verify each owner, deadline, and claim against the original notes.
 ---
 
-Meeting notes often start as fragments: a half-finished sentence, a name beside a task, and a decision that seemed obvious in the room. An AI writing assistant can turn those fragments into a readable recap, but only if you give it enough context and then check the result. The goal is not to make notes sound impressive. It is to preserve what was actually agreed, what remains undecided, and who will do what next.
+Rough notes are easy to misread later: a name beside a task, a half-finished sentence, a decision that was obvious in the room. An AI assistant can organize them into a recap, but it cannot know what the group meant unless the notes say so. Your job is to preserve what was agreed, what is still open, and who owns the next step.
 
-Here is a practical method for turning raw notes into a dependable meeting summary with AI, even if you are starting from a plain text document rather than a recording.
+Use this workflow for typed notes or a transcript, and check the finished recap against the source.
 
-## Decide what belongs in the summary
+## Choose what the reader needs to know
 
 Before using a tool, identify the audience and purpose. A project team may need detailed owners and due dates; an executive update may need a short status, key risks, and a decision request. A meeting recap should usually capture the meeting name and date, attendees when appropriate, decisions, action items, open questions, and relevant context.
 
 Do not include every comment just because it appeared in the conversation. Separate background discussion from commitments. If someone proposed an idea but the group did not approve it, it belongs under “proposals” or “open questions,” not “decisions.” This distinction prevents a tidy recap from accidentally creating a promise nobody made.
 
-## Protect private or sensitive information
+## Keep sensitive details out of unapproved tools
 
 Notes can contain employee concerns, customer details, unreleased plans, or credentials. Check your organization's policies before pasting them into an AI service. Use an organization-approved account and settings where required. Remove confidential details that are not necessary for the task; replace names with roles or initials only if doing so still allows the final owner assignments to be corrected.
 
 Never share passwords, API keys, payment information, private health details, or restricted client information in an unapproved tool. If the notes are sensitive, use an approved internal assistant or summarize the discussion locally. A short set of anonymized notes is usually enough to demonstrate the desired format.
 
-## Clean the notes and give the model context
+## Clean up the notes and explain shorthand
 
 Fix obvious transcription errors, label speakers when known, and include the meeting date. Add a sentence explaining project terms that might be ambiguous. If the notes use shorthand such as “launch moved,” clarify what launch and what date if you know it. Do not ask the model to guess missing context.
 
 Break up dense notes with simple labels such as “Discussion,” “Decision,” and “Action.” A consistent source structure gives the assistant useful clues about what is settled and what is not. If an automated transcript is available, check names, numbers, product terms, and negations—speech recognition can turn “not approved” into “approved,” which reverses the meaning.
 
-## Use a prompt that protects meaning
+## Ask for a faithful rewrite, not a reconstruction
 
 Ask for a transformation, not a fictional reconstruction. This template works well:
 
@@ -41,25 +45,25 @@ Ask for a transformation, not a fictional reconstruction. This template works we
 
 If you have a strict length target, include it, but do not prioritize brevity over accuracy. Ask the model to keep direct quotations only when they are important and clearly marked. For external distribution, provide audience context and request a version that excludes internal-only details—but still review it manually.
 
-## Review decisions and action items line by line
+## Check every decision and action item
 
 Compare every decision against your source notes. Check that a discussion topic has not become a commitment, that rejected options remain rejected, and that qualifiers such as “provisional” or “pending approval” are retained. If the notes conflict, ask the relevant person for clarification rather than letting an AI choose a version.
 
 For each action item, verify the task, owner, and deadline separately. The person who volunteered to investigate is not necessarily the person who will implement. “Next Friday” can be ambiguous across time zones or if the recap is sent late; use a calendar date when possible. Mark unknown values instead of filling the gap with a plausible guess.
 
-## Turn a good recap into a repeatable workflow
+## Make the recap part of the team's workflow
 
 After review, post the summary where the team already tracks decisions and work. Include a way to correct it, such as asking participants to reply by a stated time. If action items need tracking, transfer them to the task system rather than assuming an email recap creates a reminder.
 
 For recurring meetings, reuse the same headings each week. A stable format makes it easier to see what changed, what remains blocked, and which actions rolled over. Keep the original notes according to your organization's retention policy; do not assume an AI-generated summary should replace an official record.
 
-## Common mistakes to avoid
+## Watch for these common errors
 
 The biggest error is trusting confident prose more than the source. AI can normalize grammar and still silently change meaning. It may invent a deadline based on a vague phrase, attach the wrong speaker to an action, or compress away a qualification. Another mistake is asking for “the key takeaways” without specifying the reader or output structure; the result may omit the only detail your team needed.
 
 Avoid pasting a recording transcript that includes sensitive information before checking the tool's policy. Do not use a generated recap as an official personnel, legal, or compliance record without the required review. And do not distribute notes externally until someone checks names, figures, confidentiality, and links.
 
-## Final quality check
+## Run a final source check
 
 Read the summary as if you missed the meeting. Can you tell what was decided, what is unresolved, and what you should do? Can every decision and assignment be found in the notes? Are dates, owners, and uncertainty explicit? If the answer to any question is no, edit the recap or ask a participant.
 

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { ArticleBrowser } from "@/components/article-browser";
+import { ArticleCover } from "@/components/article-cover";
 import { getAllPosts } from "@/lib/posts";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} — Ideas for a smarter everyday`,
+  title: `${SITE_NAME} — Real answers for everyday questions`,
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${SITE_NAME} — Ideas for a smarter everyday`,
+    title: `${SITE_NAME} — Real answers for everyday questions`,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     type: "website",
@@ -32,42 +33,57 @@ export default function HomePage() {
   const featured = posts[0];
 
   return (
-    <div className="pb-10 pt-12 sm:pt-20">
-      <section className="mx-auto max-w-3xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--muted)]">
-          <Sparkles aria-hidden="true" className="text-[var(--accent)]" size={14} /> Better questions. Better answers.
-        </span>
-        <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-[-0.05em] sm:text-7xl">
-          Make your next <span className="text-[var(--accent)]">idea</span> count.
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-          {SITE_DESCRIPTION}
-        </p>
-        <Link className="focus-ring mt-7 inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-white transition hover:opacity-90" href="/#latest-heading">
-          Find your next read <ArrowDownRight aria-hidden="true" size={18} />
-        </Link>
+    <div className="pb-14 pt-10 sm:pt-16">
+      <section className="home-intro">
+        <div className="max-w-3xl">
+          <p className="eyebrow">Independent guides for everyday questions</p>
+          <h1 className="editorial-title mt-5 text-5xl font-bold leading-[0.98] tracking-[-0.055em] sm:text-7xl">
+            Real answers for the things you&apos;re figuring out.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
+            Clear-eyed tool guides, useful reporting, and step-by-step help for work, tech, money, and home.
+          </p>
+          <Link className="focus-ring mt-7 inline-flex items-center gap-2 rounded-sm bg-[var(--text)] px-5 py-3 font-semibold text-[var(--background)] transition hover:bg-[var(--accent)]" href="/#latest-heading">
+            Find your next read <ArrowDownRight aria-hidden="true" size={18} />
+          </Link>
+        </div>
+        <div aria-hidden="true" className="home-index hidden lg:block">
+          <span>01</span>
+          <span>Useful, not noisy.</span>
+          <span>Start anywhere.</span>
+        </div>
       </section>
 
       {featured && (
-        <section aria-labelledby="featured-heading" className="mt-16">
-          <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-[var(--muted)]">
-            <Sparkles aria-hidden="true" className="text-[var(--accent)]" size={16} /> Editor&apos;s pick
+        <section aria-labelledby="featured-heading" className="mt-14 sm:mt-20">
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <p className="eyebrow">Latest story</p>
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+              The lead story
+            </span>
           </div>
-          <article className="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-11">
-            <div aria-hidden="true" className="absolute -right-20 -top-32 size-96 rounded-full bg-[var(--accent)] opacity-[0.07] blur-3xl" />
-            <div className="relative max-w-3xl">
+          <article className="feature-card grid overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-[1.02fr_0.98fr]">
+            <div className="feature-copy flex flex-col justify-center p-7 sm:p-10 lg:p-12">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="category-pill">{featured.category}</span>
+                <span className="category-pill" data-category={featured.category}>{featured.category}</span>
                 <time className="text-sm text-[var(--muted)]" dateTime={featured.date}>{formatDate(featured.date)}</time>
               </div>
-              <h2 id="featured-heading" className="mt-6 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+              <h2 id="featured-heading" className="editorial-title mt-6 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
                 <Link className="focus-ring rounded transition hover:text-[var(--accent)]" href={`/blog/${featured.slug}`}>{featured.title}</Link>
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-lg">{featured.description}</p>
-              <Link className="focus-ring mt-8 inline-flex items-center gap-2 rounded font-semibold text-[var(--accent)]" href={`/blog/${featured.slug}`}>
+              <Link className="focus-ring mt-8 inline-flex w-fit items-center gap-2 rounded font-bold text-[var(--accent)]" href={`/blog/${featured.slug}`}>
                 Read the guide <ArrowUpRight aria-hidden="true" size={17} />
               </Link>
             </div>
+            <Link aria-label={`Read ${featured.title}`} className="focus-ring order-first overflow-hidden lg:order-last" href={`/blog/${featured.slug}`}>
+              <ArticleCover
+                category={featured.category}
+                className="article-cover--feature"
+                slug={featured.slug}
+                title={featured.title}
+              />
+            </Link>
           </article>
         </section>
       )}
