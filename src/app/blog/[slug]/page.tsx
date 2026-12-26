@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <article className="article-page mx-auto max-w-7xl pb-14 pt-7 sm:pt-10">
+    <article className="article-page mx-auto max-w-6xl pb-10 pt-5 sm:pt-7">
       <ReadingProgress />
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: Props) {
         <ArrowLeft aria-hidden="true" size={17} />
         <span>Back to Home</span>
       </Link>
-      <div className="article-hero-frame mt-5 overflow-hidden rounded-3xl">
+      <div className="article-hero-frame mt-4 overflow-hidden rounded-2xl">
         <ArticleCover
           category={post.category}
           className="article-cover--feature"
@@ -133,9 +133,9 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
       <header className="article-head">
         <span className="category-pill" data-category={post.category}>{post.category}</span>
-        <h1 className="editorial-title mt-5 text-4xl font-bold leading-[1.03] tracking-[-0.045em] sm:text-6xl">{post.title}</h1>
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)] sm:text-xl">{post.description}</p>
-        <div className="byline-card mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="editorial-title mt-3 text-2xl font-bold leading-tight tracking-[-0.04em] sm:text-4xl">{post.title}</h1>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--muted)] sm:text-lg">{post.description}</p>
+        <div className="byline-card mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-bold">BrainPower Editorial Team</p>
             <p className="mt-1 text-xs text-[var(--muted)]">Tested &amp; verified · Practical guidance, carefully checked</p>
@@ -148,12 +148,12 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="article-layout mx-auto mt-9 max-w-6xl">
+      <div className="article-layout mx-auto mt-6 max-w-5xl">
         <div className="article-main min-w-0">
           <section aria-labelledby="takeaways-title" className="takeaways-card">
             <p className="eyebrow">The short version</p>
-            <h2 className="font-geometric mt-2 text-2xl font-bold" id="takeaways-title">Key takeaways</h2>
-            <ul className="mt-4 space-y-3">
+            <h2 className="font-geometric mt-1.5 text-xl font-bold" id="takeaways-title">Key takeaways</h2>
+            <ul className="mt-3 space-y-2">
               {post.keyTakeaways.map((takeaway) => (
                 <li className="flex gap-3 text-sm leading-6 text-[var(--muted)]" key={takeaway}>
                   <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
@@ -162,9 +162,9 @@ export default async function BlogPostPage({ params }: Props) {
               ))}
             </ul>
           </section>
-          <div className="prose prose-lg article-prose mt-9 max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div className="prose prose-base article-prose mt-6 max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
           {post.faqs && post.faqs.length > 0 && (
-            <section aria-labelledby="faq-heading" className="article-faq mt-14">
+            <section aria-labelledby="faq-heading" className="article-faq mt-10">
               <div className="editorial-rule mb-6" />
               <p className="eyebrow">Good questions</p>
               <h2 className="editorial-title mt-2 text-3xl font-bold" id="faq-heading">
@@ -215,7 +215,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </section>
       )}
-      <div className="mt-12 border-t border-[var(--line)] pt-8">
+      <div className="mt-8 border-t border-[var(--line)] pt-6">
         <Link className="back-home-button" href="/">
           <ArrowLeft aria-hidden="true" size={17} />
           <span>Back to Home</span>

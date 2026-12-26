@@ -38,25 +38,25 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="flex min-h-screen flex-col">
           <header className="site-header">
             <div className="site-ribbon">
-              <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+              <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 sm:px-6">
                 <span>Independent ideas for a practical life</span>
                 <span className="hidden sm:inline">A BRAINPOWER PUBLICATION</span>
               </div>
             </div>
             <nav aria-label="Main navigation" className="site-nav">
-              <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
-                <Link aria-label="BrainPower home" className="focus-ring flex shrink-0 items-center gap-3 rounded" href="/">
-                  <span className="grid size-10 place-items-center rounded-lg bg-white/10 text-[#ff9878]">
-                    <BrainCircuit aria-hidden="true" size={23} />
+              <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+                <Link aria-label="BrainPower home" className="focus-ring flex shrink-0 items-center gap-2 rounded" href="/">
+                  <span className="grid size-8 place-items-center rounded-md bg-white/10 text-[#ff9878]">
+                    <BrainCircuit aria-hidden="true" size={19} />
                   </span>
-                  <span className="font-serif text-2xl font-bold tracking-[-0.04em] text-white sm:text-3xl">
+                  <span className="font-serif text-xl font-bold tracking-[-0.04em] text-white sm:text-2xl">
                     Brain<span className="text-[#ff9878]">Power</span>
                   </span>
                 </Link>
-                <div className="hidden border-l border-white/15 pl-5 text-xs leading-5 text-slate-300 lg:block">
+                <div className="hidden border-l border-white/15 pl-4 text-[0.68rem] leading-4 text-slate-300 lg:block">
                   Learn everything<br />in one place!
                 </div>
-                <div className="flex items-center gap-4 text-sm font-semibold text-slate-200 sm:gap-7">
+                <div className="flex items-center gap-3 text-xs font-semibold text-slate-200 sm:gap-5 sm:text-sm">
                   <Link className="focus-ring rounded hover:text-white" href="/#latest-heading">Guides</Link>
                   <Link className="focus-ring rounded hover:text-white" href="/#topic-hubs">Topics</Link>
                   <Link className="focus-ring hidden rounded hover:text-white sm:inline" href="/about">Standards</Link>
@@ -64,20 +64,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </div>
             </nav>
           </header>
-          <main className="mx-auto w-full max-w-7xl flex-1 px-5 sm:px-8">{children}</main>
-          <footer className="site-footer mt-20">
-            <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">{children}</main>
+          <footer className="site-footer mt-10">
+            <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
               <div>
                 <Link className="font-serif text-2xl font-bold tracking-tight text-white" href="/">
                   Brain<span className="text-[#ff9878]">Power</span>
                 </Link>
-                <p className="mt-3 max-w-sm text-sm leading-6 text-slate-400">
+                <p className="mt-2 max-w-sm text-xs leading-5 text-slate-400">
                   Practical reporting and clear guides for the questions that come up at work, online, and at home.
                 </p>
               </div>
               <div>
                 <h2 className="footer-heading">Explore</h2>
-                <ul className="mt-4 space-y-3 text-sm text-slate-300">
+                <ul className="mt-3 space-y-2 text-sm text-slate-300">
                   {CATEGORY_HUBS.map((hub) => (
                     <li key={hub.slug}>
                       <Link className="focus-ring rounded hover:text-white" href={`/category/${hub.slug}`}>
@@ -89,14 +89,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </div>
               <div>
                 <h2 className="footer-heading">Publication</h2>
-                <ul className="mt-4 space-y-3 text-sm text-slate-300">
+                <ul className="mt-3 space-y-2 text-sm text-slate-300">
                   <li><Link className="focus-ring rounded hover:text-white" href="/about">About BrainPower</Link></li>
                   <li><Link className="focus-ring rounded hover:text-white" href="/privacy-policy">Privacy policy</Link></li>
                 </ul>
               </div>
             </div>
             <div className="border-t border-white/10">
-              <p className="mx-auto max-w-7xl px-5 py-4 text-xs text-slate-400 sm:px-8">
+              <p className="mx-auto max-w-6xl px-4 py-3 text-xs text-slate-400 sm:px-6">
                 © {new Date().getFullYear()} BrainPower. All rights reserved.
               </p>
             </div>

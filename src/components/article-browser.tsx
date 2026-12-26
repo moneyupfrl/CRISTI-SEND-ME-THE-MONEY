@@ -42,16 +42,16 @@ export function ArticleBrowser({
     .filter((post): post is PostSummary => post !== undefined);
 
   return (
-    <section aria-labelledby="latest-heading" className="article-library mt-20">
-      <div className="library-heading flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <section aria-labelledby="latest-heading" className="article-library mt-10">
+      <div className="library-heading flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow">Browse the archive</p>
-          <h2 id="latest-heading" className="editorial-title mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+          <h2 id="latest-heading" className="editorial-title mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
             Guides for the next question.
           </h2>
         </div>
-        <label className="search-box flex w-full items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 md:max-w-sm">
-          <Search aria-hidden="true" size={18} className="shrink-0 text-[var(--muted)]" />
+        <label className="search-box flex w-full items-center gap-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 md:max-w-sm">
+          <Search aria-hidden="true" size={16} className="shrink-0 text-[var(--muted)]" />
           <span className="sr-only">Search articles</span>
           <input
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--muted)]"
@@ -72,11 +72,11 @@ export function ArticleBrowser({
           )}
         </label>
       </div>
-      <div aria-label="Filter articles by category" className="mt-7 flex flex-wrap gap-2" role="group">
+      <div aria-label="Filter articles by category" className="mt-4 flex flex-wrap gap-1.5" role="group">
         {filters.map((filter) => (
           <button
             aria-pressed={category === filter}
-            className={`filter-button category-filter-button rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            className={`filter-button category-filter-button rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
               category === filter
                 ? "is-active"
                 : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]"
@@ -91,10 +91,10 @@ export function ArticleBrowser({
         ))}
       </div>
 
-      <div className="mt-8 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="mt-5">
         <div>
           {visiblePosts.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
+            <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {visiblePosts.map((post) => <PostCard key={post.slug} post={post} />)}
             </div>
           ) : (
@@ -104,7 +104,7 @@ export function ArticleBrowser({
           )}
         </div>
 
-        <aside aria-label="Reader picks" className="article-library-rail space-y-5">
+        <aside aria-label="Reader picks" className="article-library-rail mt-5 grid gap-4 md:grid-cols-2">
           <section className="editorial-rail">
             <p className="eyebrow">The practical desk</p>
             <h3 className="mt-2 font-serif text-2xl font-bold">Start with a good question.</h3>
