@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: Props) {
         <ArrowLeft aria-hidden="true" size={17} />
         <span>Back to Home</span>
       </Link>
-      <div className="article-hero-frame mt-4 overflow-hidden rounded-2xl">
+      <div className="article-hero-frame mt-3 overflow-hidden rounded-xl">
         <ArticleCover
           category={post.category}
           className="article-cover--feature"
@@ -131,16 +131,16 @@ export default async function BlogPostPage({ params }: Props) {
           title={post.title}
         />
       </div>
-      <header className="article-head">
+      <header className="article-head p-4 sm:p-6">
         <span className="category-pill" data-category={post.category}>{post.category}</span>
-        <h1 className="editorial-title mt-3 text-2xl font-bold leading-tight tracking-[-0.04em] sm:text-4xl">{post.title}</h1>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--muted)] sm:text-lg">{post.description}</p>
-        <div className="byline-card mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="editorial-title mt-2 text-xl font-bold leading-snug tracking-[-0.035em] sm:text-2xl">{post.title}</h1>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--muted)] sm:text-base">{post.description}</p>
+        <div className="byline-card mt-3 flex flex-col gap-2 p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-bold">BrainPower Editorial Team</p>
-            <p className="mt-1 text-xs text-[var(--muted)]">Tested &amp; verified · Practical guidance, carefully checked</p>
+            <p className="text-xs font-bold">BrainPower Editorial Team</p>
+            <p className="mt-0.5 text-[0.68rem] text-[var(--muted)]">Tested &amp; verified · Practical guidance, carefully checked</p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)]">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted)]">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span aria-hidden="true">·</span>
             <span>{post.readingTime} min read</span>
@@ -152,29 +152,29 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="article-main min-w-0">
           <section aria-labelledby="takeaways-title" className="takeaways-card">
             <p className="eyebrow">The short version</p>
-            <h2 className="font-geometric mt-1.5 text-xl font-bold" id="takeaways-title">Key takeaways</h2>
+            <h2 className="font-geometric mt-1.5 text-base font-bold" id="takeaways-title">Key takeaways</h2>
             <ul className="mt-3 space-y-2">
               {post.keyTakeaways.map((takeaway) => (
-                <li className="flex gap-3 text-sm leading-6 text-[var(--muted)]" key={takeaway}>
+                <li className="flex gap-2.5 text-xs leading-5 text-[var(--muted)] sm:text-sm sm:leading-6" key={takeaway}>
                   <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                   {takeaway}
                 </li>
               ))}
             </ul>
           </section>
-          <div className="prose prose-base article-prose mt-6 max-w-none" dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div className="prose prose-base article-prose mt-5 max-w-none text-[15px] leading-relaxed" dangerouslySetInnerHTML={{ __html: post.content }} />
           {post.faqs && post.faqs.length > 0 && (
             <section aria-labelledby="faq-heading" className="article-faq mt-10">
-              <div className="editorial-rule mb-6" />
+              <div className="editorial-rule mb-4" />
               <p className="eyebrow">Good questions</p>
-              <h2 className="editorial-title mt-2 text-3xl font-bold" id="faq-heading">
+              <h2 className="editorial-title mt-1.5 text-xl font-bold sm:text-2xl" id="faq-heading">
                 Frequently asked questions
               </h2>
-              <div className="mt-5 divide-y divide-[var(--line)]">
+              <div className="mt-3 divide-y divide-[var(--line)]">
                 {post.faqs.map((faq) => (
-                  <details className="article-faq-item py-4" key={faq.question}>
-                    <summary className="cursor-pointer font-semibold leading-6">{faq.question}</summary>
-                    <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{faq.answer}</p>
+                  <details className="article-faq-item py-3" key={faq.question}>
+                    <summary className="cursor-pointer text-sm font-semibold leading-5">{faq.question}</summary>
+                    <p className="mt-2 text-xs leading-5 text-[var(--muted)] sm:text-sm">{faq.answer}</p>
                   </details>
                 ))}
               </div>
@@ -185,10 +185,10 @@ export default async function BlogPostPage({ params }: Props) {
           {post.headings.length > 0 && (
             <nav aria-label="In this guide" className="contents-card">
               <p className="eyebrow">On this page</p>
-              <ol className="mt-3 space-y-2">
+              <ol className="mt-2 space-y-1.5">
                 {post.headings.map((heading, index) => (
                   <li key={heading.id}>
-                    <a className="focus-ring flex gap-2 rounded text-sm leading-5 text-[var(--muted)] hover:text-[var(--accent)]" href={`#${heading.id}`}>
+                    <a className="focus-ring flex gap-2 rounded text-xs leading-4 text-[var(--muted)] hover:text-[var(--accent)]" href={`#${heading.id}`}>
                       <span className="font-semibold text-[var(--accent)]">{String(index + 1).padStart(2, "0")}</span>
                       {heading.text}
                     </a>
@@ -197,20 +197,20 @@ export default async function BlogPostPage({ params }: Props) {
               </ol>
             </nav>
           )}
-          <div className="article-side-note mt-5">
+          <div className="article-side-note mt-3">
             <p className="eyebrow">BrainPower standard</p>
-            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+            <p className="mt-1.5 text-xs leading-5 text-[var(--muted)]">
               Useful steps, clear limits, and details you can verify before you act.
             </p>
           </div>
         </aside>
       </div>
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="mt-16 border-t border-[var(--line)] pt-10">
+        <section aria-labelledby="related-heading" className="mt-10 border-t border-[var(--line)] pt-6">
           <div className="flex items-end justify-between gap-4">
-            <div><p className="eyebrow">Keep exploring</p><h2 id="related-heading" className="mt-2 font-geometric text-3xl font-bold">More in {post.category}</h2></div>
+            <div><p className="eyebrow">Keep exploring</p><h2 id="related-heading" className="mt-1.5 font-geometric text-xl font-bold sm:text-2xl">More in {post.category}</h2></div>
           </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => <PostCard key={item.slug} post={item} />)}
           </div>
         </section>

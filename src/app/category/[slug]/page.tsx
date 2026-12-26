@@ -45,30 +45,30 @@ export default async function CategoryPage({ params }: Props) {
 
   const posts = getPostsByCategory(hub.category);
   return (
-    <div className="pb-14 pt-10 sm:pt-16">
-      <Link className="back-home-button mb-8" href="/">
+    <div className="pb-8 pt-6">
+      <Link className="back-home-button mb-4" href="/">
         <ArrowLeft aria-hidden="true" size={17} />
         <span>Back to Home</span>
       </Link>
       <header className="category-hub-header">
         <p className="eyebrow">BrainPower / {hub.category}</p>
-        <h1 className="editorial-title mt-5 max-w-4xl text-5xl font-bold leading-[1.02] tracking-[-0.05em] sm:text-7xl">
+        <h1 className="editorial-title mt-2 max-w-4xl text-xl font-bold leading-snug tracking-[-0.035em] sm:text-2xl">
           {hub.category} guides for the questions that matter.
         </h1>
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--muted)] sm:text-base">
           {hub.intro}
         </p>
-        <p className="mt-6 text-sm font-semibold text-[var(--muted)]">
+        <p className="mt-3 text-xs font-semibold text-[var(--muted)]">
           {posts.length} practical {posts.length === 1 ? "guide" : "guides"} in this section
         </p>
       </header>
-      <section aria-labelledby="category-articles-heading" className="mt-12">
-        <div className="editorial-rule mb-6" />
-        <h2 className="font-serif text-3xl font-bold" id="category-articles-heading">
+      <section aria-labelledby="category-articles-heading" className="mt-7">
+        <div className="editorial-rule mb-4" />
+        <h2 className="font-serif text-xl font-bold" id="category-articles-heading">
           Browse {hub.category}
         </h2>
         {posts.length > 0 ? (
-          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => <PostCard key={post.slug} post={post} />)}
           </div>
         ) : (
