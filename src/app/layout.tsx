@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   keywords: ["AI guides", "technology", "make money online", "gaming guides", "how-to"],
+  verification: { google: "22snbjrKobyxSO-hgoRyg6fOVmq0f6gLx1hFc11NAEE" },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
