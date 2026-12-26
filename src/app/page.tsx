@@ -32,34 +32,33 @@ function formatDate(date: string) {
 export default function HomePage() {
   const posts = getAllPosts();
   const featured = posts[0];
+  const moreReads = posts.filter((post) => post.slug !== featured?.slug).slice(0, 3);
 
   return (
-    <div className="pb-14 pt-10 sm:pt-16">
+    <div className="pb-16 pt-9 sm:pt-14">
       <section className="home-intro">
-        <div className="max-w-3xl">
-          <p className="eyebrow">Independent guides for everyday questions</p>
-          <h1 className="editorial-title mt-5 text-5xl font-bold leading-[0.98] tracking-[-0.055em] sm:text-7xl">
-            Real answers for the things you&apos;re figuring out.
+        <div>
+          <p className="eyebrow">BrainPower / The practical knowledge desk</p>
+          <h1 className="editorial-title mt-5 max-w-4xl text-5xl font-bold leading-[0.98] tracking-[-0.06em] sm:text-7xl lg:text-8xl">
+            Answers worth your attention.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
-            Clear-eyed tool guides, useful reporting, and step-by-step help for work, tech, money, and home.
-          </p>
-          <Link className="focus-ring mt-7 inline-flex items-center gap-2 rounded-sm bg-[var(--text)] px-5 py-3 font-semibold text-[var(--background)] transition hover:bg-[var(--accent)]" href="/#latest-heading">
-            Find your next read <ArrowDownRight aria-hidden="true" size={18} />
-          </Link>
-        </div>
-        <div aria-hidden="true" className="home-index hidden lg:block">
-          <span>01</span>
-          <span>Useful, not noisy.</span>
-          <span>Start anywhere.</span>
+          <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <p className="max-w-2xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
+              Real-world explainers, carefully checked tools, and step-by-step guides for the things you need to get done.
+            </p>
+            <Link className="focus-ring inline-flex shrink-0 items-center gap-2 rounded-lg bg-[var(--text)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[var(--accent)]" href="/#latest-heading">
+              Browse the guides <ArrowDownRight aria-hidden="true" size={17} />
+            </Link>
+          </div>
         </div>
       </section>
-      <nav aria-label="Explore topic guides" className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5" id="topic-hubs">
-        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">Browse by topic</span>
-        <div className="flex flex-wrap gap-2">
+
+      <nav aria-label="Explore topic guides" className="topic-nav mt-6" id="topic-hubs">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">Explore a section</span>
+        <div className="mt-3 flex flex-wrap gap-2">
           {CATEGORY_HUBS.map((hub) => (
             <Link
-              className="category-pill transition hover:brightness-95"
+              className="category-pill transition hover:-translate-y-0.5"
               data-category={hub.category}
               href={`/category/${hub.slug}`}
               key={hub.slug}
@@ -71,36 +70,65 @@ export default function HomePage() {
       </nav>
 
       {featured && (
-        <section aria-labelledby="featured-heading" className="mt-14 sm:mt-20">
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <p className="eyebrow">Latest story</p>
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-              The lead story
-            </span>
-          </div>
-          <article className="feature-card grid overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-[1.02fr_0.98fr]">
-            <div className="feature-copy flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="category-pill" data-category={featured.category}>{featured.category}</span>
-                <time className="text-sm text-[var(--muted)]" dateTime={featured.date}>{formatDate(featured.date)}</time>
-              </div>
-              <h2 id="featured-heading" className="editorial-title mt-6 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-                <Link className="focus-ring rounded transition hover:text-[var(--accent)]" href={`/blog/${featured.slug}`}>{featured.title}</Link>
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-lg">{featured.description}</p>
-              <Link className="focus-ring mt-8 inline-flex w-fit items-center gap-2 rounded font-bold text-[var(--accent)]" href={`/blog/${featured.slug}`}>
-                Read the guide <ArrowUpRight aria-hidden="true" size={17} />
+        <section aria-labelledby="featured-heading" className="mt-10 sm:mt-14">
+          <div className="bento-grid">
+            <article className="bento-feature card group">
+              <Link aria-label={`Read ${featured.title}`} className="bento-cover-link focus-ring" href={`/blog/${featured.slug}`}>
+                <ArticleCover
+                  category={featured.category}
+                  className="article-cover--feature"
+                  slug={featured.slug}
+                  title={featured.title}
+                />
               </Link>
-            </div>
-            <Link aria-label={`Read ${featured.title}`} className="focus-ring order-first overflow-hidden lg:order-last" href={`/blog/${featured.slug}`}>
-              <ArticleCover
-                category={featured.category}
-                className="article-cover--feature"
-                slug={featured.slug}
-                title={featured.title}
-              />
-            </Link>
-          </article>
+              <div className="bento-feature-copy">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="category-pill" data-category={featured.category}>{featured.category}</span>
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">Latest field guide</span>
+                </div>
+                <h2 className="editorial-title mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl" id="featured-heading">
+                  <Link className="focus-ring rounded transition hover:text-[var(--accent)]" href={`/blog/${featured.slug}`}>
+                    {featured.title}
+                  </Link>
+                </h2>
+                <p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">{featured.description}</p>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-4">
+                  <time className="text-xs font-medium text-[var(--muted)]" dateTime={featured.date}>
+                    {formatDate(featured.date)}
+                  </time>
+                  <Link className="focus-ring inline-flex items-center gap-1 rounded text-sm font-bold text-[var(--accent)]" href={`/blog/${featured.slug}`}>
+                    Read the guide <ArrowUpRight aria-hidden="true" size={16} />
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            <aside aria-label="More from BrainPower" className="bento-rail">
+              <div className="bento-rail-intro">
+                <p className="eyebrow">The field notes</p>
+                <h2 className="editorial-title mt-2 text-2xl font-bold leading-tight sm:text-3xl">
+                  A better next step starts here.
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                  Practical reading for the questions that don&apos;t fit in a search snippet.
+                </p>
+              </div>
+              <ol className="bento-picks">
+                {moreReads.map((post, index) => (
+                  <li key={post.slug}>
+                    <Link className="focus-ring group flex gap-3 rounded" href={`/blog/${post.slug}`}>
+                      <span className="font-serif text-2xl font-bold text-[#ff9878]">0{index + 1}</span>
+                      <span>
+                        <span className="block text-[0.65rem] font-bold uppercase tracking-[0.12em] text-slate-400">{post.category}</span>
+                        <span className="mt-1 block text-sm font-semibold leading-5 text-white group-hover:text-[#ff9878]">{post.title}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+              <p className="bento-date">{featured ? formatDate(featured.date) : "BrainPower"}</p>
+            </aside>
+          </div>
         </section>
       )}
       <ArticleBrowser featuredSlug={featured?.slug} posts={posts} />

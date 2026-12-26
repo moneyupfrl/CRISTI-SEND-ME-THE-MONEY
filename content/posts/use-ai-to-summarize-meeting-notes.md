@@ -1,7 +1,7 @@
 ---
 title: "How to Use AI to Summarize Meeting Notes Without Losing Decisions"
 description: "Turn rough meeting notes into a clear recap with decisions, owners, and deadlines using a privacy-aware AI workflow and a reusable prompt."
-date: "2026-12-22"
+date: "2026-12-26"
 category: "AI & Tech"
 slug: "use-ai-to-summarize-meeting-notes"
 keywords:

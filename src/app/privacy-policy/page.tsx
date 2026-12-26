@@ -22,11 +22,9 @@ export default function PrivacyPolicyPage() {
         <h2>Links to other websites</h2>
         <p>Articles may link to external websites. We do not control those sites’ content or privacy practices; review their policies before sharing information with them.</p>
         <h2>Data retention and your choices</h2>
-        <p>Operational logs are retained only as long as reasonably necessary for security, reliability, and legal obligations. Depending on your location, you may have rights to access, correct, delete, or restrict certain personal information. To make a privacy request, contact <a href="mailto:hello@brainpower.blog">hello@brainpower.blog</a>.</p>
+        <p>Operational logs are retained only as long as reasonably necessary for security, reliability, and legal obligations. Depending on your location, you may have rights to access, correct, delete, or restrict certain personal information. The process for exercising those rights depends on which provider holds the information and the rules that apply in your jurisdiction; review the relevant provider privacy notice and local procedures.</p>
         <h2>Children and policy updates</h2>
         <p>BrainPower is intended for a general audience and is not designed to collect personal information from children. We may revise this policy as the site evolves; the date above identifies its latest update.</p>
-        <h2>Contact</h2>
-        <p>Privacy questions can be sent to <a href="mailto:hello@brainpower.blog">hello@brainpower.blog</a>.</p>
       </div>
     </article>
   );

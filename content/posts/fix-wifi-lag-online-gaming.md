@@ -1,7 +1,7 @@
 ---
 title: "How to Fix Wi-Fi Lag in Online Games: A Step-by-Step Checklist"
 description: "Find the cause of gaming lag with simple latency checks, router placement tips, device settings, and safe network troubleshooting."
-date: "2026-12-16"
+date: "2026-12-26"
 category: "Gaming"
 slug: "fix-wifi-lag-online-gaming"
 keywords:

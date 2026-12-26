@@ -1,7 +1,7 @@
 ---
 title: "How to Start Freelancing With No Portfolio: A Practical First-Client Plan"
 description: "Build credible sample work, define a focused freelance offer, and find first clients without pretending to have experience you do not have."
-date: "2026-12-18"
+date: "2026-12-26"
 category: "Make Money"
 slug: "start-freelance-service-without-portfolio"
 keywords:

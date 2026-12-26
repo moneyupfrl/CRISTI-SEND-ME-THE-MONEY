@@ -1,7 +1,7 @@
 ---
 title: "How to Improve Minecraft FPS on a Laptop Without Buying New Hardware"
 description: "Boost Minecraft performance on a laptop with safe settings for render distance, power mode, drivers, temperature, and Java memory."
-date: "2026-12-14"
+date: "2026-12-26"
 category: "Gaming"
 slug: "improve-minecraft-fps-laptop"
 keywords:

@@ -1,7 +1,7 @@
 ---
 title: "How to Get a Musty Smell Out of a Washing Machine Safely"
 description: "Remove washer odors with a careful cleaning routine for the gasket, dispenser, and drain filter, plus habits that help prevent mildew smells."
-date: "2026-12-10"
+date: "2026-12-26"
 category: "How-To"
 slug: "remove-musty-smell-washing-machine"
 keywords:

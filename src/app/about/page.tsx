@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About BrainPower",
@@ -25,11 +24,9 @@ export default function AboutPage() {
           <p>We start with the reader&apos;s actual question. Instructions should be specific enough to follow, claims should be proportionate to the evidence, and limitations should appear where they matter—not hidden at the end. When advice depends on a device, version, location, or account, we say so.</p>
           <p>We prefer official documentation and primary sources for changing product details. We distinguish a useful suggestion from a guarantee, and we do not present generated text as proof. AI can help organize information; the editorial team remains responsible for what we publish.</p>
           <h2>Corrections and updates</h2>
-          <p>Tools, rules, and interfaces change. We review guides when a meaningful update affects their accuracy or usefulness. If you spot a mistake or an unclear step, tell us what you found and where; we will investigate and correct it when warranted.</p>
+          <p>Tools, rules, and interfaces change. We review guides when a meaningful update affects their accuracy or usefulness, and correct them when warranted.</p>
           <h2>Useful, not overconfident</h2>
           <p>BrainPower provides general information, not financial, legal, medical, or other professional advice. Important decisions depend on your circumstances. Check current requirements and consult a qualified professional when the stakes call for it.</p>
-          <h2>Talk to the editors</h2>
-          <p>Send a correction, question, or idea for a guide through our <Link href="/contact">contact page</Link>. Specific feedback helps us make the next version better.</p>
         </div>
         <aside className="standards-card">
           <p className="eyebrow">The BrainPower test</p>

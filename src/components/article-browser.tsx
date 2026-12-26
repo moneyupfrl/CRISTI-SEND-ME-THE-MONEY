@@ -42,22 +42,21 @@ export function ArticleBrowser({
     .filter((post): post is PostSummary => post !== undefined);
 
   return (
-    <section aria-labelledby="latest-heading" className="mt-20">
-      <div className="editorial-rule mb-6" />
-      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <section aria-labelledby="latest-heading" className="article-library mt-20">
+      <div className="library-heading flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="eyebrow">From the field guide</p>
-          <h2 id="latest-heading" className="mt-2 font-serif text-4xl font-bold tracking-tight">
-            The useful reading list
+          <p className="eyebrow">Browse the archive</p>
+          <h2 id="latest-heading" className="editorial-title mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+            Guides for the next question.
           </h2>
         </div>
-        <label className="search-box flex w-full items-center gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-3 md:max-w-sm">
+        <label className="search-box flex w-full items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 md:max-w-sm">
           <Search aria-hidden="true" size={18} className="shrink-0 text-[var(--muted)]" />
           <span className="sr-only">Search articles</span>
           <input
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--muted)]"
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search a question or topic"
+            placeholder="Search guides and topics"
             type="search"
             value={query}
           />
@@ -77,11 +76,12 @@ export function ArticleBrowser({
         {filters.map((filter) => (
           <button
             aria-pressed={category === filter}
-            className={`filter-button rounded-full border px-4 py-2 text-sm transition ${
+            className={`filter-button category-filter-button rounded-full border px-4 py-2 text-sm font-semibold transition ${
               category === filter
-                ? "border-[var(--text)] bg-[var(--text)] text-[var(--background)]"
+                ? "is-active"
                 : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]"
             }`}
+            data-category={filter === "All" ? undefined : filter}
             key={filter}
             onClick={() => setCategory(filter)}
             type="button"
@@ -91,20 +91,20 @@ export function ArticleBrowser({
         ))}
       </div>
 
-      <div className="mt-8 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="mt-8 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_19rem]">
         <div>
           {visiblePosts.length ? (
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 2xl:grid-cols-3">
               {visiblePosts.map((post) => <PostCard key={post.slug} post={post} />)}
             </div>
           ) : (
-            <p className="rounded-xl border border-dashed border-[var(--line)] p-8 text-center text-[var(--muted)]">
+            <p className="rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-8 text-center text-[var(--muted)]">
               No articles match that search. Try another keyword or category.
             </p>
           )}
         </div>
 
-        <aside aria-label="Reader picks" className="space-y-5">
+        <aside aria-label="Reader picks" className="article-library-rail space-y-5">
           <section className="editorial-rail">
             <p className="eyebrow">The practical desk</p>
             <h3 className="mt-2 font-serif text-2xl font-bold">Start with a good question.</h3>

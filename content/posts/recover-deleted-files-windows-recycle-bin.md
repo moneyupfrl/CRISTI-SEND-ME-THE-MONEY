@@ -1,7 +1,7 @@
 ---
 title: "How to Recover Deleted Files on Windows After Emptying the Recycle Bin"
 description: "What to do when a Windows file is missing after the Recycle Bin is emptied, including cloud version history, backups, and recovery-tool cautions."
-date: "2026-12-12"
+date: "2026-12-26"
 category: "How-To"
 slug: "recover-deleted-files-windows-recycle-bin"
 keywords:

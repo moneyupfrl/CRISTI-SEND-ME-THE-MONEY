@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BrainCircuit, Mail } from "lucide-react";
+import { BrainCircuit } from "lucide-react";
 import "./globals.css";
+import { CATEGORY_HUBS } from "@/lib/categories";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,21 +19,17 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Ideas for a smarter everyday`,
+    title: `${SITE_NAME} — Real answers for everyday questions`,
     description: SITE_DESCRIPTION,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BrainPower" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Ideas for a smarter everyday`,
+    title: SITE_NAME,
     description: SITE_DESCRIPTION,
     images: ["/opengraph-image"],
   },
 };
-
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link className="focus-ring transition hover:text-[var(--text)]" href={href}>{children}</Link>;
-}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -40,47 +37,69 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-screen antialiased">
         <div className="flex min-h-screen flex-col">
           <header className="site-header">
-            <div className="mx-auto max-w-7xl px-5 sm:px-8">
-              <div className="site-ribbon">
+            <div className="site-ribbon">
+              <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8">
                 <span>Independent ideas for a practical life</span>
                 <span className="hidden sm:inline">A BRAINPOWER PUBLICATION</span>
               </div>
-              <div className="flex items-center justify-between gap-6 py-5">
-                <Link aria-label="BrainPower home" className="focus-ring flex items-center gap-3 rounded" href="/">
-                  <span className="grid size-11 place-items-center rounded-sm bg-[var(--text)] text-[var(--background)]">
-                    <BrainCircuit aria-hidden="true" size={24} />
+            </div>
+            <nav aria-label="Main navigation" className="site-nav">
+              <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
+                <Link aria-label="BrainPower home" className="focus-ring flex shrink-0 items-center gap-3 rounded" href="/">
+                  <span className="grid size-10 place-items-center rounded-lg bg-white/10 text-[#ff9878]">
+                    <BrainCircuit aria-hidden="true" size={23} />
                   </span>
-                  <span className="font-serif text-2xl font-bold tracking-[-0.04em] sm:text-3xl">
-                    Brain<span className="text-[var(--accent)]">Power</span>
+                  <span className="font-serif text-2xl font-bold tracking-[-0.04em] text-white sm:text-3xl">
+                    Brain<span className="text-[#ff9878]">Power</span>
                   </span>
                 </Link>
-                <p className="hidden border-l border-[var(--line)] pl-5 text-xs leading-5 text-[var(--muted)] lg:block">
+                <div className="hidden border-l border-white/15 pl-5 text-xs leading-5 text-slate-300 lg:block">
                   Real-world answers.<br />Useful steps. No noise.
-                </p>
-                <nav aria-label="Main navigation" className="flex items-center gap-4 text-sm font-semibold sm:gap-8">
-                  <Link className="focus-ring rounded hover:text-[var(--accent)]" href="/#latest-heading">Guides</Link>
-                  <Link className="focus-ring rounded hover:text-[var(--accent)]" href="/#topic-hubs">Topics</Link>
-                  <Link className="focus-ring rounded hover:text-[var(--accent)]" href="/about">Our standards</Link>
-                  <Link className="focus-ring rounded hover:text-[var(--accent)]" href="/contact">Contact</Link>
-                </nav>
+                </div>
+                <div className="flex items-center gap-4 text-sm font-semibold text-slate-200 sm:gap-7">
+                  <Link className="focus-ring rounded hover:text-white" href="/#latest-heading">Guides</Link>
+                  <Link className="focus-ring rounded hover:text-white" href="/#topic-hubs">Topics</Link>
+                  <Link className="focus-ring hidden rounded hover:text-white sm:inline" href="/about">Standards</Link>
+                </div>
               </div>
-            </div>
+            </nav>
           </header>
           <main className="mx-auto w-full max-w-7xl flex-1 px-5 sm:px-8">{children}</main>
           <footer className="site-footer mt-20">
-            <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-9 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
               <div>
-                <Link className="font-serif text-xl font-bold tracking-tight" href="/">Brain<span className="text-[var(--accent)]">Power</span></Link>
-                <p className="mt-1 text-sm text-[var(--muted)]">Curious minds. Clear answers. Useful ideas.</p>
+                <Link className="font-serif text-2xl font-bold tracking-tight text-white" href="/">
+                  Brain<span className="text-[#ff9878]">Power</span>
+                </Link>
+                <p className="mt-3 max-w-sm text-sm leading-6 text-slate-400">
+                  Practical reporting and clear guides for the questions that come up at work, online, and at home.
+                </p>
               </div>
-              <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[var(--muted)]">
-                <FooterLink href="/about">Our standards</FooterLink>
-                <FooterLink href="/contact">Contact</FooterLink>
-                <FooterLink href="/privacy-policy">Privacy policy</FooterLink>
-                <a className="focus-ring inline-flex items-center gap-1.5 rounded" href="mailto:hello@brainpower.blog"><Mail size={14} /> Email us</a>
-              </nav>
+              <div>
+                <h2 className="footer-heading">Explore</h2>
+                <ul className="mt-4 space-y-3 text-sm text-slate-300">
+                  {CATEGORY_HUBS.map((hub) => (
+                    <li key={hub.slug}>
+                      <Link className="focus-ring rounded hover:text-white" href={`/category/${hub.slug}`}>
+                        {hub.category}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2 className="footer-heading">Publication</h2>
+                <ul className="mt-4 space-y-3 text-sm text-slate-300">
+                  <li><Link className="focus-ring rounded hover:text-white" href="/about">About BrainPower</Link></li>
+                  <li><Link className="focus-ring rounded hover:text-white" href="/privacy-policy">Privacy policy</Link></li>
+                </ul>
+              </div>
             </div>
-            <p className="border-t border-[var(--line)] py-4 text-center text-xs text-[var(--muted)]">© {new Date().getFullYear()} BrainPower. All rights reserved.</p>
+            <div className="border-t border-white/10">
+              <p className="mx-auto max-w-7xl px-5 py-4 text-xs text-slate-400 sm:px-8">
+                © {new Date().getFullYear()} BrainPower. All rights reserved.
+              </p>
+            </div>
           </footer>
         </div>
       </body>
