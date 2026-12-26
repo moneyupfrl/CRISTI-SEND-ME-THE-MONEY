@@ -20,6 +20,8 @@ faqs:
     answer: "Stop saving, downloading, or installing files on the drive that held it. Check existing backups and cloud history before using recovery software."
   - question: "Can deleted files be recovered from an SSD?"
     answer: "It is possible in some cases, but SSD trimming can make deleted data unavailable quickly. Do not rely on a recovery tool or a particular recovery window."
+  - question: "Does Windows File Recovery restore every deleted file?"
+    answer: "No. Recovery depends on the file system, storage device, time, and writes made since deletion. Follow Microsoft's current command syntax and save recovered files to a different drive."
 ---
 
 After you empty the Recycle Bin, every new write to the affected drive can make recovery less likely. If the file was on your main drive, stop using it for downloads or installs and check backups and cloud history first. SSD trimming can make recovery especially difficult.
@@ -71,3 +73,11 @@ If you find a recovered file with the right name, open it and inspect important 
 Enable File History or a reputable backup that keeps multiple versions. For important work, follow a 3-2-1 approach: keep three copies, use two types of storage, and keep one copy separate or off-site. Confirm that the backup actually restores a test file; a green status icon alone is not proof.
 
 Understand cloud sync versus backup. Sync can propagate a deletion to every device, while a versioned backup preserves earlier states. Use both for valuable documents, and keep recovery codes and account recovery details somewhere safe. The most effective deleted-file recovery plan is a backup that was tested before the mistake happened.
+
+### Before trying file recovery
+
+- Stop using the drive that held the deleted file.
+- Check the Recycle Bin, cloud trash, and an existing backup first.
+- Keep any recovered output on a separate physical drive.
+- Use Microsoft's current Windows File Recovery guidance; avoid unknown “one-click” tools.
+- For irreplaceable files on a failing drive, stop and consult a reputable recovery service.

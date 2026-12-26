@@ -20,6 +20,8 @@ faqs:
     answer: "Compare the buyer's outcome and alternatives, then account for platform and payment fees, discounts, refunds, taxes, and support time. Recheck the margin after real sales."
   - question: "Are digital downloads passive income?"
     answer: "Not automatically. Delivery can be automated, but product research, marketing, customer support, refunds, and updates still take work, and sales are not guaranteed."
+  - question: "Where should a beginner sell a digital download?"
+    answer: "Compare a marketplace with a hosted storefront using the audience you can reach, total fees, payout availability, tax handling, and product rules. Test checkout and file delivery before directing buyers there."
 ---
 
 Templates, worksheets, design assets, and printables are easy to deliver more than once. They are not effortless income: a useful product still takes research, testing, marketing, support, and updates. Start with one buyer and one problem, then check whether people want the solution before building the full version.

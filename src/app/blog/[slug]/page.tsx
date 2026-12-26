@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ArticleCover } from "@/components/article-cover";
+import { CopyArticleLink } from "@/components/copy-article-link";
 import { PostCard } from "@/components/post-card";
 import { ReadingProgress } from "@/components/reading-progress";
 import { getCategoryHubForCategory } from "@/lib/categories";
@@ -56,6 +57,42 @@ function formatDate(date: string) {
   });
 }
 
+function plainTextFromHtml(html: string) {
+  return html
+    .replace(/<aside\b[\s\S]*?<\/aside>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getHowToSteps(content: string, title: string) {
+  const sections = Array.from(
+    content
+      .replace(/<aside\b[\s\S]*?<\/aside>/gi, "")
+      .matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2\b|$)/gi),
+  )
+    .map((section) => ({
+      name: plainTextFromHtml(section[1] ?? ""),
+      text: plainTextFromHtml(section[2] ?? ""),
+    }))
+    .filter(({ name, text }) =>
+      name &&
+      text &&
+      !/frequently asked|faq|conclusion|final thoughts|sources|references/i.test(name),
+    );
+  const isStepByStep =
+    /^how to\b/i.test(title) ||
+    /step[- ]by[- ]step|step\s*(?:one|two|three|four|five|\d+)/i.test(content);
+
+  return isStepByStep ? sections : [];
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
@@ -64,6 +101,7 @@ export default async function BlogPostPage({ params }: Props) {
   const related = getRelatedPosts(post.slug, post.category);
   const categoryHub = getCategoryHubForCategory(post.category);
   const articleUrl = `${SITE_URL}/blog/${post.slug}`;
+  const howToSteps = getHowToSteps(post.content, post.title);
   const breadcrumbItems = [
     { name: "Home", item: SITE_URL },
     ...(categoryHub
@@ -79,14 +117,26 @@ export default async function BlogPostPage({ params }: Props) {
         headline: post.title,
         description: post.description,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: "2026-12-26",
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
         keywords: post.keywords.join(", "),
         articleSection: post.category,
-        wordCount: post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length,
+        wordCount: plainTextFromHtml(post.content).split(/\s+/).filter(Boolean).length,
       },
+      ...(howToSteps.length >= 2
+        ? [{
+            "@type": "HowTo",
+            name: post.title,
+            description: post.description,
+            step: howToSteps.map((step) => ({
+              "@type": "HowToStep",
+              name: step.name,
+              text: step.text,
+            })),
+          }]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: breadcrumbItems.map((item, index) => ({
@@ -140,10 +190,13 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="text-xs font-bold">BrainPower Editorial Team</p>
             <p className="mt-0.5 text-[0.68rem] text-[var(--muted)]">Tested &amp; verified · Practical guidance, carefully checked</p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted)]">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            <span aria-hidden="true">·</span>
-            <span>{post.readingTime} min read</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-2 text-xs text-[var(--muted)]">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{post.readingTime} min read</span>
+            </div>
+            <CopyArticleLink url={articleUrl} />
           </div>
         </div>
       </header>

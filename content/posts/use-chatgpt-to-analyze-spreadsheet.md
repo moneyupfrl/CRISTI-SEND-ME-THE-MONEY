@@ -20,6 +20,8 @@ faqs:
     answer: "Check your organization's data policy and the account's approved privacy settings first. Remove personal, confidential, and regulated information that is not needed."
   - question: "Can I trust ChatGPT's spreadsheet calculations?"
     answer: "Treat results as a draft. Check filters, units, formulas, missing values, and sample calculations yourself before relying on or sharing a conclusion."
+  - question: "What spreadsheet format should I upload to ChatGPT?"
+    answer: "Use a clean XLSX or CSV that contains only the relevant, approved data. Remove unnecessary sheets and identifiers, then check current file-size and format support in your account."
 ---
 
 Want to know which products changed most last quarter, or where a sheet has gaps? ChatGPT can help you plan the analysis, draft formulas, and summarize a small dataset. It can also misread a column or produce a confident wrong number, so verify every result in the workbook.

@@ -36,7 +36,10 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: ["AI guides", "technology", "make money online", "gaming guides", "how-to"],
   verification: { google: "22snbjrKobyxSO-hgoRyg6fOVmq0f6gLx1hFc11NAEE" },
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
+  },
   icons: {
     icon: [{ url: `${SITE_URL}/icon`, type: "image/png", sizes: "96x96" }],
     apple: [{ url: `${SITE_URL}/apple-icon`, type: "image/png", sizes: "180x180" }],
@@ -69,6 +72,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <link
+          href={`${SITE_URL}/feed.xml`}
+          rel="alternate"
+          title={`${SITE_NAME} RSS feed`}
+          type="application/rss+xml"
+        />
+      </head>
       <body className="min-h-screen antialiased">
         <script
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteStructuredData).replace(/</g, "\\u003c") }}

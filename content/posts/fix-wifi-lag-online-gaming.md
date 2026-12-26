@@ -20,6 +20,8 @@ faqs:
     answer: "Ethernet can remove Wi-Fi interference and weak signal as causes, but it cannot fix congestion elsewhere or a distant game server. Compare wired and wireless play under similar conditions."
   - question: "Should I use a ping booster or disable my firewall?"
     answer: "Avoid both as routine fixes. Many booster apps cannot improve the route, and disabling security protections creates risk. Use official game and router diagnostics instead."
+  - question: "Does switching from 2.4 GHz to 5 GHz always lower gaming ping?"
+    answer: "No. 5 GHz can reduce local congestion nearby but has shorter range through walls. Test both bands from the same gaming location and keep the one with steadier results."
 ---
 
 A speed-test number will not tell you why a match stutters. Ping, jitter, packet loss, Wi-Fi interference, and the route to a game server all matter—and each points to a different fix.

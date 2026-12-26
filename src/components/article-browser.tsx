@@ -23,6 +23,7 @@ export function ArticleBrowser({
 }) {
   const [category, setCategory] = useState<(typeof filters)[number]>("All");
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(12);
   const visiblePosts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return posts.filter((post) => {
@@ -37,6 +38,7 @@ export function ArticleBrowser({
       return matchesCategory && matchesQuery && !isFeaturedDefault;
     });
   }, [category, featuredSlug, posts, query]);
+  const displayedPosts = visiblePosts.slice(0, visibleCount);
   const quickPicks = quickPickSlugs
     .map((slug) => posts.find((post) => post.slug === slug))
     .filter((post): post is PostSummary => post !== undefined);
@@ -55,7 +57,10 @@ export function ArticleBrowser({
           <span className="sr-only">Search articles</span>
           <input
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--muted)]"
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setVisibleCount(12);
+            }}
             placeholder="Search guides and topics"
             type="search"
             value={query}
@@ -64,7 +69,10 @@ export function ArticleBrowser({
             <button
               aria-label="Clear search"
               className="focus-ring rounded p-1 text-[var(--muted)] hover:text-[var(--text)]"
-              onClick={() => setQuery("")}
+              onClick={() => {
+                setQuery("");
+                setVisibleCount(12);
+              }}
               type="button"
             >
               <X size={16} />
@@ -83,7 +91,10 @@ export function ArticleBrowser({
             }`}
             data-category={filter === "All" ? undefined : filter}
             key={filter}
-            onClick={() => setCategory(filter)}
+            onClick={() => {
+              setCategory(filter);
+              setVisibleCount(12);
+            }}
             type="button"
           >
             {filter}
@@ -93,14 +104,30 @@ export function ArticleBrowser({
 
       <div className="mt-5">
         <div>
-          {visiblePosts.length ? (
+          {displayedPosts.length ? (
             <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {visiblePosts.map((post) => <PostCard key={post.slug} post={post} />)}
+              {displayedPosts.map((post) => <PostCard key={post.slug} post={post} />)}
             </div>
           ) : (
             <p className="rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-8 text-center text-[var(--muted)]">
               No articles match that search. Try another keyword or category.
             </p>
+          )}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p aria-live="polite" className="text-xs text-[var(--muted)]">
+            {visiblePosts.length
+              ? `Showing ${displayedPosts.length} of ${visiblePosts.length} guides`
+              : "No guides to show"}
+          </p>
+          {visibleCount < visiblePosts.length && (
+            <button
+              className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs font-bold text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              onClick={() => setVisibleCount((count) => count + 12)}
+              type="button"
+            >
+              Show more guides
+            </button>
           )}
         </div>
 

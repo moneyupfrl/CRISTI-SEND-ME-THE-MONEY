@@ -20,6 +20,8 @@ faqs:
     answer: "Only if your organization's policy and the tool's data settings permit it. Remove unnecessary personal or confidential details and use an approved service for sensitive notes."
   - question: "How do I check an AI-generated meeting recap?"
     answer: "Compare each decision, owner, and deadline with the source notes. Mark missing details as unspecified and ask participants to clarify conflicts rather than letting the model guess."
+  - question: "Can AI assign action items from a meeting transcript?"
+    answer: "It can suggest likely actions, but a person should verify the owner, deadline, and commitment against the source. Do not treat an inferred task as an agreed decision."
 ---
 
 Rough notes are easy to misread later: a name beside a task, a half-finished sentence, a decision that was obvious in the room. An AI assistant can organize them into a recap, but it cannot know what the group meant unless the notes say so. Your job is to preserve what was agreed, what is still open, and who owns the next step.
@@ -75,3 +77,11 @@ Avoid pasting a recording transcript that includes sensitive information before 
 Read the summary as if you missed the meeting. Can you tell what was decided, what is unresolved, and what you should do? Can every decision and assignment be found in the notes? Are dates, owners, and uncertainty explicit? If the answer to any question is no, edit the recap or ask a participant.
 
 Used carefully, AI saves time on formatting and first drafts. People remain responsible for the meaning, confidentiality, and follow-through. That simple division of work produces notes that are faster to read without turning an uncertain conversation into a false record.
+
+### Final verification checklist
+
+- [ ] The tool and meeting data are approved for this information.
+- [ ] Every decision, owner, deadline, and figure matches the source notes.
+- [ ] Suggestions are clearly separated from commitments made in the meeting.
+- [ ] Unclear names and dates are marked for confirmation, not guessed.
+- [ ] The recap follows the team's retention and sharing rules.

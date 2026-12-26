@@ -20,6 +20,8 @@ faqs:
     answer: "Not by itself. Too little memory can cause stutters, but assigning more than the game needs can waste memory or contribute to pauses. Use a modest allocation recommended for your version or modpack."
   - question: "Why does Minecraft slow down after a few minutes on my laptop?"
     answer: "Heat or a restrictive power mode may cause the processor to slow down. Keep vents clear, play on a hard surface, and compare performance while plugged in if the manufacturer recommends it."
+  - question: "What render distance should I use on a low-end laptop?"
+    answer: "Try 8 chunks as a starting point, then compare the same area and increase gradually if frame times remain stable. World size, version, mods, and processor vary, so there is no universal best value."
 ---
 
 A laptop can run Minecraft smoothly in one world and struggle in another. Render distance, shaders, heat, power mode, and which graphics processor the game uses are common causes—and most can be checked before you shop for hardware.

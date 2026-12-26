@@ -20,6 +20,8 @@ faqs:
     answer: "Turn the washer off, remove accessible lint with a soft cloth, and wipe the seal using the method in the owner's manual. Do not pull sharply or use tools that can puncture the rubber."
   - question: "Why does my washer still smell after a cleaning cycle?"
     answer: "A persistent odor may point to trapped water, a drain issue, incorrect installation, or a part needing service. Avoid adding stronger chemicals and contact a qualified technician if the smell continues."
+  - question: "How often should I run a washer-cleaning cycle?"
+    answer: "Follow the owner's manual and the cleaner label; the recommended interval varies by model and use. Clean the seal and dispenser as needed, and do not add extra chemicals to shorten the interval."
 ---
 
 That sour washer smell usually means moisture and residue are hanging around the seal, dispenser, or drum. Clean the parts your manual says are user-accessible, then use the machine’s approved maintenance cycle. The right method depends on the model.
@@ -71,3 +73,12 @@ Do not assume the washer needs a stronger chemical when the odor persists. A dra
 Contact a qualified technician if the washer retains water, leaks, displays a drain error, smells like burning or sewage, or remains musty after a manual-approved cleaning. A sewage-like odor can indicate a drain or plumbing issue rather than ordinary detergent buildup. Stop using the appliance if you see damaged wiring, smell burning, or notice an electrical problem.
 
 A gentle clean, correct detergent use, and time to dry usually prevent the common musty washer smell. Follow the model-specific manual, keep chemicals separate, and treat recurring odors as a clue to investigate—not an invitation to use a stronger mixture.
+
+### Cleaning checklist
+
+- [ ] Confirm the washer model and its approved cleaning method.
+- [ ] Wipe only accessible seals and dispensers with a soft cloth.
+- [ ] Open a drain filter only if the manual describes user service.
+- [ ] Run the approved empty maintenance cycle with the specified product.
+- [ ] Leave the door ajar only when household safety and the manual allow it.
+- [ ] Stop and request service for leaks, burning smells, drain errors, or persistent odor.

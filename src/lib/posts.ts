@@ -122,29 +122,64 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
-function injectRelatedGuide(content: string, post: PostSummary) {
-  const peers = getAllPosts()
-    .filter((candidate) => candidate.category === post.category)
-    .sort((a, b) => a.slug.localeCompare(b.slug));
-  if (peers.length < 2) return content;
+function getRelatedGuides(post: PostSummary) {
+  const keywords = new Set(post.keywords.map((keyword) => keyword.toLowerCase()));
+  return getAllPosts()
+    .filter((candidate) => candidate.slug !== post.slug && candidate.category === post.category)
+    .map((candidate) => ({
+      candidate,
+      relevance: candidate.keywords.reduce(
+        (score, keyword) => score + Number(keywords.has(keyword.toLowerCase())),
+        0,
+      ),
+    }))
+    .sort((a, b) => b.relevance - a.relevance || a.candidate.slug.localeCompare(b.candidate.slug))
+    .slice(0, 2)
+    .map(({ candidate }) => candidate);
+}
 
-  const currentIndex = peers.findIndex((candidate) => candidate.slug === post.slug);
-  if (currentIndex < 0) return content;
-
-  const related = peers[(currentIndex + 1) % peers.length];
-  const callout = [
+function createRelatedCallout(related: PostSummary, category: Category, index: number) {
+  const label = index === 0 ? "Start here · Related guide" : "Keep reading · Related guide";
+  return [
     '<aside class="article-related">',
-    '<p class="article-related-label">Read next · Related guide</p>',
+    `<p class="article-related-label">${label}</p>`,
     `<a href="/blog/${encodeURIComponent(related.slug)}">${escapeHtml(related.title)}</a>`,
-    `<span>More practical guides in ${escapeHtml(post.category)}</span>`,
+    `<span>More practical guides in ${escapeHtml(category)}</span>`,
     "</aside>",
   ].join("");
-  const paragraphEnds = [...content.matchAll(/<\/p>/g)];
-  if (paragraphEnds.length === 0) return `${content}${callout}`;
+}
 
-  const midpoint = paragraphEnds[Math.floor(paragraphEnds.length / 2)];
-  const insertionPoint = (midpoint.index ?? 0) + midpoint[0].length;
-  return `${content.slice(0, insertionPoint)}${callout}${content.slice(insertionPoint)}`;
+function injectRelatedGuides(content: string, post: PostSummary) {
+  const related = getRelatedGuides(post);
+  if (related.length === 0) return content;
+
+  const paragraphEnds = [...content.matchAll(/<\/p>/g)];
+  if (paragraphEnds.length === 0) {
+    return `${content}${related.map((guide, index) =>
+      createRelatedCallout(guide, post.category, index),
+    ).join("")}`;
+  }
+
+  const insertionPoints = related.map((_, index) => {
+    const ratio = index === 0 ? 0.25 : 0.62;
+    const paragraph = paragraphEnds[Math.min(
+      paragraphEnds.length - 1,
+      Math.floor(paragraphEnds.length * ratio),
+    )];
+    return (paragraph.index ?? 0) + paragraph[0].length;
+  });
+  let result = content;
+  related
+    .map((guide, index) => ({
+      guide,
+      index,
+      insertionPoint: insertionPoints[index],
+    }))
+    .sort((a, b) => b.insertionPoint - a.insertionPoint)
+    .forEach(({ guide, index, insertionPoint }) => {
+      result = `${result.slice(0, insertionPoint)}${createRelatedCallout(guide, post.category, index)}${result.slice(insertionPoint)}`;
+    });
+  return result;
 }
 
 export function getAllPosts(): PostSummary[] {
@@ -177,7 +212,7 @@ export async function getPostBySlug(slug: string): Promise<Post | undefined> {
     const heading = headings[headingIndex++];
     return heading ? `<h2 id="${heading.id}">${text}</h2>` : match;
   });
-  const content = injectRelatedGuide(contentWithHeadings, post);
+  const content = injectRelatedGuides(contentWithHeadings, post);
 
   return { ...post, content, headings, faqs };
 }

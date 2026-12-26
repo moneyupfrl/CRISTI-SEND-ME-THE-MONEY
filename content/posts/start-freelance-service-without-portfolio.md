@@ -20,6 +20,8 @@ faqs:
     answer: "Two or three focused examples are usually enough to show range and consistency. Make them relevant to the service you offer rather than building a large, unrelated gallery."
   - question: "Should I do free work to get my first client?"
     answer: "Avoid open-ended unpaid work. If a small sample is necessary, agree on a clear time limit and how it can be used; otherwise use fictional or self-directed examples."
+  - question: "What should a new freelancer include in a first proposal?"
+    answer: "Address the client's specific brief, describe a short approach, give a relevant sample, state scope and timing, and ask one useful clarification. Do not promise results you cannot substantiate."
 ---
 
 No portfolio yet? You can still show a client what you can do. Pick a specific service, make a few clearly labeled sample projects, and spell out what a paid engagement includes. Do not invent past clients or give away unlimited work to fill the gap.
