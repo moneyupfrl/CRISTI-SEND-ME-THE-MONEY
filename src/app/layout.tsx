@@ -54,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   </span>
                 </Link>
                 <div className="hidden border-l border-white/15 pl-5 text-xs leading-5 text-slate-300 lg:block">
-                  Real-world answers.<br />Useful steps. No noise.
+                  Learn everything<br />in one place!
                 </div>
                 <div className="flex items-center gap-4 text-sm font-semibold text-slate-200 sm:gap-7">
                   <Link className="focus-ring rounded hover:text-white" href="/#latest-heading">Guides</Link>
