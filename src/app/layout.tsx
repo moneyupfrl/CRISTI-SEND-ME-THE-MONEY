@@ -1,9 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BrainCircuit } from "lucide-react";
 import "./globals.css";
 import { CATEGORY_HUBS } from "@/lib/categories";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const siteStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+    },
+    {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon`,
+        width: 96,
+        height: 96,
+      },
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -15,19 +37,32 @@ export const metadata: Metadata = {
   keywords: ["AI guides", "technology", "make money online", "gaming guides", "how-to"],
   verification: { google: "22snbjrKobyxSO-hgoRyg6fOVmq0f6gLx1hFc11NAEE" },
   alternates: { canonical: "/" },
+  icons: {
+    icon: [{ url: `${SITE_URL}/icon`, type: "image/png", sizes: "96x96" }],
+    apple: [{ url: `${SITE_URL}/apple-icon`, type: "image/png", sizes: "180x180" }],
+    shortcut: [{ url: `${SITE_URL}/icon`, type: "image/png", sizes: "96x96" }],
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
     title: `${SITE_NAME} — Real answers for everyday questions`,
     description: SITE_DESCRIPTION,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BrainPower" }],
+    images: [{
+      url: `${SITE_URL}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: "BrainPower — Learn everything in one place!",
+    }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: ["/opengraph-image"],
+    images: [{
+      url: `${SITE_URL}/opengraph-image`,
+      alt: "BrainPower — Learn everything in one place!",
+    }],
   },
 };
 
@@ -35,6 +70,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className="min-h-screen antialiased">
+        <script
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteStructuredData).replace(/</g, "\\u003c") }}
+          type="application/ld+json"
+        />
         <div className="flex min-h-screen flex-col">
           <header className="site-header">
             <div className="site-ribbon">
@@ -46,8 +85,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <nav aria-label="Main navigation" className="site-nav">
               <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
                 <Link aria-label="BrainPower home" className="focus-ring flex shrink-0 items-center gap-2 rounded" href="/">
-                  <span className="grid size-8 place-items-center rounded-md bg-white/10 text-[#ff9878]">
-                    <BrainCircuit aria-hidden="true" size={19} />
+                  <span className="relative grid size-8 place-items-center rounded-md border border-white/25 bg-gradient-to-br from-[#303857] via-[#171b2d] to-[#10131f] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                    <span aria-hidden="true" className="ml-[-2px] font-sans text-[1.65rem] font-black leading-none tracking-[-0.12em] text-white">B</span>
+                    <span aria-hidden="true" className="absolute right-[6px] top-[6px] h-2 w-0.5 rounded-sm bg-[#ffb84d]" />
                   </span>
                   <span className="font-serif text-xl font-bold tracking-[-0.04em] text-white sm:text-2xl">
                     Brain<span className="text-[#ff9878]">Power</span>
