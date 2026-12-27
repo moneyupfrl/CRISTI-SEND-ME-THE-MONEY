@@ -5,31 +5,47 @@ const matter = require("gray-matter");
 const root = path.resolve(__dirname, "..");
 const postsDirectory = path.join(root, "content/posts");
 const expectedNewSlugs = [
-  "best-free-ai-tools-for-students-research-without-plagiarism",
-  "how-to-upscale-low-resolution-images-free-without-blur",
-  "how-to-check-if-a-website-is-safe-before-entering-card-details",
-  "whop-vs-gumroad-vs-payhip-for-selling-digital-products",
-  "how-to-receive-international-payments-without-us-bank-account",
-  "best-free-tools-to-make-faceless-youtube-shorts-and-tiktoks",
-  "how-to-reduce-pc-fan-noise-and-overheating-while-gaming",
-  "best-discord-voice-settings-for-clear-mic-audio-no-background-noise",
-  "how-to-free-up-storage-space-on-windows-11-without-deleting-games",
-  "how-to-merge-and-split-pdf-files-free-offline-windows-mac",
-  "how-to-recover-unsaved-word-or-excel-document-after-crash",
-  "how-to-speed-up-slow-wifi-on-android-and-iphone-fixes",
+  "how-to-build-a-zero-based-monthly-budget-spreadsheet-beginners",
+  "how-to-spot-fake-wire-transfer-and-payment-confirmation-receipts",
+  "best-ways-to-save-on-international-currency-conversion-fees",
+  "how-to-cancel-forgotten-subscriptions-and-stop-recurring-charges",
+  "how-to-write-an-ats-friendly-resume-with-no-work-experience",
+  "how-to-optimize-linkedin-profile-for-remote-jobs-checklist",
+  "active-recall-and-spaced-repetition-study-schedule-for-exams",
+  "how-to-prepare-for-a-remote-video-job-interview-tech-checklist",
+  "best-free-offline-password-managers-windows-mac-android-iphone",
+  "how-to-price-freelance-hourly-vs-project-rates-calculator-guide",
+  "how-to-fix-steam-slow-download-speed-windows-11",
+  "how-to-remove-metadata-and-location-data-from-photos-before-sharing",
+];
+const expectedCategorySlugs = [
+  "ai-tech",
+  "make-money",
+  "gaming",
+  "how-to",
+  "personal-finance",
+  "career-study",
 ];
 const errors = [];
 const files = fs.readdirSync(postsDirectory)
   .filter((file) => file.endsWith(".md"))
   .sort();
 
-if (files.length !== 32) {
-  errors.push(`Expected 32 Markdown articles; found ${files.length}.`);
+if (files.length !== 44) {
+  errors.push(`Expected 44 Markdown articles; found ${files.length}.`);
 }
 
 for (const slug of expectedNewSlugs) {
   if (!files.includes(`${slug}.md`)) {
     errors.push(`Missing new article: ${slug}.md`);
+  }
+}
+
+const categoriesDirectory = path.join(root, ".next/server/app/category");
+for (const slug of expectedCategorySlugs) {
+  if (!fs.existsSync(path.join(categoriesDirectory, slug, ".html")) &&
+      !fs.existsSync(path.join(categoriesDirectory, `${slug}.html`))) {
+    errors.push(`Missing generated category hub: ${slug}.`);
   }
 }
 
@@ -132,5 +148,5 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("SEO verification passed: 32 articles, content metadata, rendered structured data, feed/sitemap routes, and contact-link scan.");
+  console.log("SEO verification passed: 44 articles, six category hubs, content metadata, rendered structured data, feed/sitemap routes, and contact-link scan.");
 }

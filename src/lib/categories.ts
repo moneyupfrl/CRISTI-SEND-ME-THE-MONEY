@@ -45,6 +45,24 @@ export const CATEGORY_HUBS = [
     intro:
       "When something stops working, you need an answer you can follow—not a list of vague suggestions. Browse clear instructions for everyday software, documents, devices, and home tasks. Each guide calls out the important precautions, explains when steps vary, and tells you when it is safer to stop and get qualified help.",
   },
+  {
+    category: "Personal Finance",
+    slug: "personal-finance",
+    title: "Personal Finance Guides: Budgeting, Fees, and Recurring Costs",
+    description:
+      "Practical personal finance guides for building a budget, checking payment claims, reducing avoidable fees, and finding recurring charges.",
+    intro:
+      "Make everyday money decisions with clear steps and transparent tradeoffs. These guides cover budgeting, payment verification, currency costs, and subscriptions without promising a quick fix or assuming one financial product fits everyone. Check current provider terms and local rules before acting.",
+  },
+  {
+    category: "Career & Study",
+    slug: "career-study",
+    title: "Career & Study Guides: Resumes, Remote Work, and Exam Prep",
+    description:
+      "Actionable career and study guides for ATS-friendly resumes, remote job profiles, video interviews, and evidence-based exam planning.",
+    intro:
+      "Build useful career materials and study routines from practical building blocks. Explore checklists for resumes, professional profiles, remote interviews, and exam preparation, with realistic advice you can adapt to your experience, tools, and schedule.",
+  },
 ] satisfies readonly CategoryHub[];
 
 export function getCategoryHub(slug: string) {

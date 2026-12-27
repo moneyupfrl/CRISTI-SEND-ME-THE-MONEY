@@ -375,6 +375,18 @@ a {
   --badge-line: #efdfa8;
 }
 
+.category-pill[data-category="Personal Finance"] {
+  --badge-bg: #e7f5f2;
+  --badge-text: #21665e;
+  --badge-line: #b7ddd5;
+}
+
+.category-pill[data-category="Career & Study"] {
+  --badge-bg: #f1ebfa;
+  --badge-text: #65478f;
+  --badge-line: #d7c8ec;
+}
+
 .article-cover {
   --cover-ground: #f0c55e;
   --cover-line: #23221c;
@@ -416,6 +428,22 @@ a {
   --cover-pop: #f6ead0;
   --cover-shape: #c5462e;
   --cover-ink: #27231d;
+}
+
+.article-cover[data-category="Personal Finance"] {
+  --cover-ground: #257268;
+  --cover-line: #d4eee5;
+  --cover-pop: #f2cf65;
+  --cover-shape: #dcece0;
+  --cover-ink: #f4fff8;
+}
+
+.article-cover[data-category="Career & Study"] {
+  --cover-ground: #654b86;
+  --cover-line: #e8def3;
+  --cover-pop: #f2c56b;
+  --cover-shape: #d9e7f2;
+  --cover-ink: #fff8ee;
 }
 
 .article-cover--feature {

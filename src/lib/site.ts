@@ -10,4 +10,6 @@ export const CATEGORIES = [
   "Make Money",
   "Gaming",
   "How-To",
+  "Personal Finance",
+  "Career & Study",
 ] as const;
