@@ -72,6 +72,20 @@ Avoid uploading unpublished interviews, student records, identifiable participan
 
 For sensitive research, use approved campus systems or work locally with library resources. Never enter passwords, access tokens, or private account details into a chatbot. If a tool provides a source URL but asks for broad permissions or an unknown extension, stop and verify the publisher and installation source.
 
+## Keep a source trail you can reproduce
+
+For each claim you might use, record the exact source, where you found it, and what the source actually supports. A compact evidence table can separate the claim from your interpretation:
+
+| Note | What to record |
+|---|---|
+| Claim | One sentence you may use in your own analysis |
+| Source | Full title, author or organization, date, and stable link |
+| Evidence location | Page, section, table, or paragraph |
+| Limitation | Population, method, date range, or uncertainty |
+| Your use | Background, counterargument, or evidence for a point |
+
+This makes it easier to catch a mismatch between an AI summary and the original paper. If two credible sources disagree, preserve the disagreement and compare their methods rather than asking a chatbot to pick the answer. Save drafts and notes according to your course rules, and do not upload unpublished research or participant data to an unapproved service.
+
 ## A repeatable 30-minute first pass
 
 1. Write one focused research question and list two alternative search phrases.

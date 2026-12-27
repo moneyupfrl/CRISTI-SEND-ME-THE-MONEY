@@ -17,6 +17,24 @@ const expectedNewSlugs = [
   "how-to-price-freelance-hourly-vs-project-rates-calculator-guide",
   "how-to-fix-steam-slow-download-speed-windows-11",
   "how-to-remove-metadata-and-location-data-from-photos-before-sharing",
+  "how-to-start-paid-newsletter-on-substack-from-scratch",
+  "how-to-monetize-youtube-shorts-without-ad-revenue-sponsorships-affiliates",
+  "ugc-creator-rate-card-and-pitch-email-guide-beginners",
+  "how-to-sell-notion-templates-and-google-sheets-online-guide",
+  "print-on-demand-profit-margin-calculator-and-niche-guide",
+  "how-to-spot-fake-remote-job-offers-and-online-task-scams",
+  "affiliate-marketing-with-free-blog-and-seo-no-paid-ads",
+  "how-to-set-up-multi-currency-payouts-for-remote-workers-and-creators",
+];
+const expectedLongSlugs = [
+  "how-to-start-paid-newsletter-on-substack-from-scratch",
+  "how-to-monetize-youtube-shorts-without-ad-revenue-sponsorships-affiliates",
+  "ugc-creator-rate-card-and-pitch-email-guide-beginners",
+  "how-to-sell-notion-templates-and-google-sheets-online-guide",
+  "print-on-demand-profit-margin-calculator-and-niche-guide",
+  "how-to-spot-fake-remote-job-offers-and-online-task-scams",
+  "affiliate-marketing-with-free-blog-and-seo-no-paid-ads",
+  "how-to-set-up-multi-currency-payouts-for-remote-workers-and-creators",
 ];
 const expectedCategorySlugs = [
   "ai-tech",
@@ -31,8 +49,8 @@ const files = fs.readdirSync(postsDirectory)
   .filter((file) => file.endsWith(".md"))
   .sort();
 
-if (files.length !== 44) {
-  errors.push(`Expected 44 Markdown articles; found ${files.length}.`);
+if (files.length !== 52) {
+  errors.push(`Expected 52 Markdown articles; found ${files.length}.`);
 }
 
 for (const slug of expectedNewSlugs) {
@@ -51,6 +69,7 @@ for (const slug of expectedCategorySlugs) {
 
 for (const file of files) {
   const { data, content } = matter(fs.readFileSync(path.join(postsDirectory, file), "utf8"));
+  const slug = path.basename(file, ".md");
   const words = content.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? [];
   if (data.date !== "2026-12-26") {
     errors.push(`${file}: expected date 2026-12-26; found ${JSON.stringify(data.date)}.`);
@@ -58,11 +77,14 @@ for (const file of files) {
   if (!Array.isArray(data.faqs) || data.faqs.length !== 4) {
     errors.push(`${file}: expected exactly 4 FAQs.`);
   }
-  if (words.length < 1000) {
-    errors.push(`${file}: expected at least 1,000 body words; found ${words.length}.`);
+  const minimumWords = expectedLongSlugs.includes(slug) ? 1200 : 1101;
+  if (words.length < minimumWords) {
+    errors.push(`${file}: expected at least ${minimumWords} body words; found ${words.length}.`);
+  }
+  if (expectedLongSlugs.includes(slug) && data.category !== "Make Money") {
+    errors.push(`${file}: expected category Make Money; found ${JSON.stringify(data.category)}.`);
   }
 
-  const slug = path.basename(file, ".md");
   const renderedPath = path.join(root, `.next/server/app/blog/${slug}.html`);
   if (!fs.existsSync(renderedPath)) {
     errors.push(`Missing generated article page: ${slug}.html`);
@@ -148,5 +170,5 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("SEO verification passed: 44 articles, six category hubs, content metadata, rendered structured data, feed/sitemap routes, and contact-link scan.");
+  console.log("SEO verification passed: 52 articles, eight new 1,200+ word Make Money guides, six category hubs, metadata, rendered schemas, feed/sitemap routes, and contact-link scan.");
 }

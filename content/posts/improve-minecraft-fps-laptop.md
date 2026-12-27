@@ -76,4 +76,10 @@ If a world’s performance worsens as you approach one location, reduce entity c
 
 Use the default pack, disable shaders, lower render and simulation distance, connect the charger, and verify that the intended GPU is active. Then check temperatures and close resource-heavy apps. Add visual effects and mods back one at a time. If performance remains unexpectedly poor, compare with a fresh world and contact the laptop or game support team with the device model, game version, and steps already tested.
 
+## Compare a clean launch before changing more settings
+
+If a modded world slows down but a fresh vanilla world does not, temporarily test a copy of the world with the mod set disabled through the launcher profile. Do not remove mods from the only copy of a save: blocks, items, or world data may depend on them. Keep a separate backup and restore the original profile after the comparison. If both vanilla and modded sessions are slow, focus again on power, temperature, graphics selection, and background use rather than adding performance mods blindly.
+
+Write down the game version, launcher profile, mod loader, resource pack, render distance, frame cap, and whether the laptop is plugged in. Repeating the same short test after one change makes it easier to identify a real improvement. If an update coincides with the slowdown, check the game and laptop vendor's official release notes before rolling back anything; avoid unofficial driver packages or save converters.
+
 Consistent, cool performance matters more than a benchmark screenshot. Small, reversible adjustments usually reveal the biggest improvement without risking your saves or spending money on hardware you may not need.

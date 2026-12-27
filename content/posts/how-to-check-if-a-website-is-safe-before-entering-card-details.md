@@ -76,6 +76,12 @@ If you entered card details, contact the issuer using the number on the card or 
 
 Save order confirmations, messages, the URL, and transaction records. Report suspected fraud through your payment provider and the appropriate consumer-protection or cybercrime reporting channel in your country. Do not send more money to someone promising to recover the first payment for an upfront fee.
 
+## If a familiar brand's checkout behaves unexpectedly
+
+Pause when a well-known store suddenly changes its payment instructions, asks you to message a seller outside the site, or requests a bank transfer to a personal account. A compromised seller account or impersonation page can borrow real product photos and customer reviews. Reopen the retailer using a saved bookmark or official app and compare the cart and payment options there. Do not follow a “support” number shown in a pop-up.
+
+If you created an account with the same password used elsewhere, change that password on the real services, starting with your email account. Turn on multifactor authentication and review recent sign-ins where the service offers that feature. If you are unsure whether a page was legitimate but did not submit payment data, close it and run a security scan using the protection already installed on your device; avoid downloading a second “cleaner” from an ad.
+
 ## Make the purchase decision calmly
 
 A secure connection is only one part of a safe purchase. Confirm the seller and domain, read the real terms, and use a payment method with a dispute process. When the evidence is thin or the checkout asks for something unusual, leave and buy from a source you can verify. The safest checkout is the one you are willing to walk away from.

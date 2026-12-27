@@ -68,6 +68,12 @@ Start with a small launch to people who match your target audience. Share helpfu
 
 Track product-page visits, purchases, refunds, common questions, and traffic sources. A product with visits but few sales may need clearer previews, a better audience match, or a different offer. A product with sales and repeated confusion may need instructions or a usability fix. Change one important factor at a time so you can learn what helped.
 
+## Test the customer path on a phone
+
+Walk through the purchase as if you had never seen the product. Open the listing on a phone, read the first screen, inspect the preview at normal size, and determine whether you can tell what is included before scrolling. Follow the checkout and delivery steps using a test mode or a low-cost private test where the platform permits it. Confirm the download opens in the stated app and that the instruction page explains the first action.
+
+Ask a tester to complete one ordinary task with only the included instructions. Note where they stop, what they ask, and whether the sample data is understandable. A support question may reveal that the product page needs a compatibility note, not that the buyer failed to read. Update the product page and files together so the promised version, screenshots, and delivered download match.
+
 ## Keep records and set realistic expectations
 
 Save copies of the final and earlier versions, purchase receipts for licensed assets, platform statements, and business expenses. Tax and consumer requirements depend on where you and your buyers are; check official local guidance or consult a qualified professional. Protect customer data and collect only the information needed to deliver the product and support the order.

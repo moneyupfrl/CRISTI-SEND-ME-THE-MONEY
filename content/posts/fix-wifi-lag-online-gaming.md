@@ -72,6 +72,12 @@ If multiple devices and services experience dropouts, run several tests at diffe
 
 If lag appears only on one game server, give the publisher the server region and approximate times. Your ISP can investigate its network, but it cannot repair a remote game server. Avoid publicly posting your IP address or router configuration while seeking advice.
 
+## Keep a short troubleshooting log
+
+Write down the date and time, game and server region, device, Wi-Fi band or Ethernet, ping range, visible packet loss, and whether someone else was streaming or downloading. Repeat the same test after each change. A simple log can distinguish a one-time busy evening from a problem that happens every night, and it gives support staff more useful detail than “the internet is bad.”
+
+Do not post a public screenshot that exposes your public IP address, account name, or router administration page. If you share a network diagnostic with official support, use its private support channel and include only the information requested. A single ping to a general website is not a complete diagnosis: the route to that site may differ from the route to the game server, and a server may deprioritize diagnostic traffic.
+
 ## A practical order for troubleshooting
 
 First stop competing downloads and check the game’s server status. Then test near the router, compare Wi-Fi bands, and use Ethernet to isolate wireless trouble. Update through official channels, adjust documented QoS settings only if the network is busy, and collect repeatable evidence before contacting support.

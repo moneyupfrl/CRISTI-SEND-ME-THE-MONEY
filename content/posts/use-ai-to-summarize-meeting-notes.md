@@ -85,3 +85,9 @@ Used carefully, AI saves time on formatting and first drafts. People remain resp
 - [ ] Suggestions are clearly separated from commitments made in the meeting.
 - [ ] Unclear names and dates are marked for confirmation, not guessed.
 - [ ] The recap follows the team's retention and sharing rules.
+
+## Follow up when the source leaves a commitment unclear
+
+If the notes do not show whether an idea was approved, send the draft to the relevant meeting participants with a neutral question such as, “I marked this as an open question; was there a decision I missed?” Avoid turning a likely interpretation into a confirmed action just to make the recap look complete. Record who clarified the detail and update the summary so later readers can tell the final version from the draft.
+
+For recurring meetings, carry forward only items that still need attention and confirm whether the owner and deadline remain current. A task may have been completed, reassigned, or deprioritized outside the meeting. Link to the team’s approved task record instead of copying sensitive details into another tool. If the recap is distributed broadly, check access permissions and remove discussion that the wider audience does not need.

@@ -81,3 +81,11 @@ Understand cloud sync versus backup. Sync can propagate a deletion to every devi
 - Keep any recovered output on a separate physical drive.
 - Use Microsoft's current Windows File Recovery guidance; avoid unknown “one-click” tools.
 - For irreplaceable files on a failing drive, stop and consult a reputable recovery service.
+
+## If you recover only part of the file
+
+Make a second copy of any recovered result before opening it in an editor. Check the extension, file size, and a few important sections; a familiar filename does not prove that the contents are complete. If the file opens with missing images or damaged pages, search for an earlier application-specific version, attachment, or copy on another device. Do not overwrite the damaged recovery output while testing alternatives.
+
+For photographs and documents that sync to more than one device, check whether another device has an older local copy that has not synchronized since deletion. If it does, disconnect it from the network before inspecting the file so a sync operation cannot remove the remaining copy. Copy the file to separate storage, then reconnect only after you know which version should be retained. Use this carefully and follow your organization’s rules for managed devices.
+
+After recovery, make a clean backup to a different drive or approved cloud backup and confirm that it can be opened. Recovery is an emergency measure; a tested version history and separate backup are more dependable for the next accidental deletion.

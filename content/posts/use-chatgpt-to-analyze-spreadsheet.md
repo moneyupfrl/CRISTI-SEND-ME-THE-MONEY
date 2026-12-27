@@ -80,4 +80,10 @@ Before sharing the result, ask: Was sensitive data removed? Are the time period 
 
 AI is especially helpful for brainstorming analyses, translating a question into formulas, and explaining unfamiliar functions. It is less suitable as the sole reviewer of payroll, medical, investment, legal, or other high-stakes data. Use approved software and qualified human review for consequential decisions.
 
+## Keep the analysis reproducible
+
+Save a working copy of the cleaned data, the question you asked, the assumptions the tool used, and the formula or steps that reproduce the result. Add a short note with the date, filters, and units. If a colleague needs to review the finding, they should be able to trace it to a range, pivot, or calculation rather than relying on a chat transcript alone.
+
+When the dataset changes, rerun the documented steps and compare the updated result. Do not paste a new AI summary over the old one without checking what changed in the data. If a formula depends on a particular spreadsheet version or locale, note that too. For reports that support a consequential decision, use an approved tool and have a qualified person check the analysis before it is circulated.
+
 The simplest dependable workflow is prepare, anonymize, ask narrowly, inspect the method, and verify the result in the workbook. That gives you the speed of a conversational tool without surrendering control of the data or the conclusion.

@@ -70,6 +70,12 @@ Estimate hours for discovery, production, communication, revisions, and delivery
 
 For fixed-price work, state the boundaries. “One 700-word draft based on supplied notes, one revision, delivered in five business days” is easier to budget than “writing help as needed.” If the brief changes, agree on the added time or cost before taking it on.
 
+## Protect your working capacity
+
+Before accepting a deadline, list the hours already committed to paid work, administration, and personal obligations. Leave room for revisions, client delays, illness, and the time it takes to review your own work. A calendar that is booked to every available hour makes even a small scope change stressful and increases the chance of missed commitments.
+
+If a client asks for a faster turnaround, explain what can realistically be delivered and whether the change affects the price or scope. Do not accept access to sensitive systems or customer records until responsibilities and security expectations are clear. For work involving regulated data, financial accounts, or licensed advice, confirm the applicable qualifications and safeguards before you offer the service.
+
 ## Use early conversations to improve the offer
 
 Keep a simple record of outreach, replies, questions, estimates, and completed work. If people understand the offer but consistently need something else, refine the service. If prospects are interested but uncertain, add a clearer sample or explain the process. One rejection is not proof the market does not exist; repeated evidence is a reason to adjust.

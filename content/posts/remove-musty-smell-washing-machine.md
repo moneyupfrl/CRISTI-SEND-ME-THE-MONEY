@@ -82,3 +82,9 @@ A gentle clean, correct detergent use, and time to dry usually prevent the commo
 - [ ] Run the approved empty maintenance cycle with the specified product.
 - [ ] Leave the door ajar only when household safety and the manual allow it.
 - [ ] Stop and request service for leaks, burning smells, drain errors, or persistent odor.
+
+## Check the result without adding more chemicals
+
+After the washer dries, smell the drum and gasket separately. If the odor appears strongest near a drain opening or returns immediately after a cycle, note whether water remains in the drum and whether the machine drains at its usual speed. A persistent sewer-like smell can involve the household drain or installation rather than dirt on the seal. Do not pour drain cleaner into the washer or plumbing unless the appliance and product instructions explicitly allow that use.
+
+If the smell is mild and returns only after wet laundry sits for hours, focus on promptly unloading clothes and drying the seal and drawer. If it returns despite correct detergent amounts and the approved maintenance cycle, stop repeating the cycle more often than the manual permits. Record any error code and model number before contacting the manufacturer or a technician. That information can help them identify a drain, venting, or component issue without asking you to dismantle the appliance.
