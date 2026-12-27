@@ -132,6 +132,32 @@ export default function HomePage() {
         </section>
       )}
       <ArticleBrowser featuredSlug={featured?.slug} posts={posts} />
+      <section aria-labelledby="complete-guide-index-heading" className="mt-7">
+        <div className="editorial-rule mb-3" />
+        <h2 className="font-serif text-lg font-bold" id="complete-guide-index-heading">
+          Complete Guide Index
+        </h2>
+        <div className="mt-3 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORY_HUBS.map((hub) => (
+            <section aria-labelledby={`home-index-${hub.slug}`} key={hub.slug}>
+              <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--muted)]" id={`home-index-${hub.slug}`}>
+                <Link className="focus-ring rounded hover:text-[var(--accent)]" href={`/category/${hub.slug}`}>
+                  {hub.category}
+                </Link>
+              </h3>
+              <ul className="mt-1.5 space-y-1">
+                {posts.filter((post) => post.category === hub.category).map((post) => (
+                  <li key={post.slug}>
+                    <Link className="focus-ring rounded text-xs leading-5 text-[var(--text)] hover:text-[var(--accent)]" href={`/blog/${post.slug}`}>
+                      {post.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

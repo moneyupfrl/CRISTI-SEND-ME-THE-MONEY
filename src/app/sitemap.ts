@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: route ? "monthly" as const : "weekly" as const,
     priority: route ? 0.5 : 1,
   }));
+  const guidesPage = {
+    url: `${SITE_URL}/guides`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  };
   const categories = CATEGORY_HUBS.map((hub) => ({
     url: `${SITE_URL}/category/${hub.slug}`,
     lastModified: new Date(),
@@ -22,5 +28,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
-  return [...staticPages, ...categories, ...posts];
+  return [...staticPages, guidesPage, ...categories, ...posts];
 }

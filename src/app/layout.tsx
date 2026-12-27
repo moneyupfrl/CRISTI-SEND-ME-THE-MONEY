@@ -141,6 +141,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div>
                 <h2 className="footer-heading">Publication</h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-300">
+                  <li><Link className="focus-ring rounded hover:text-white" href="/guides">All Guides</Link></li>
                   <li><Link className="focus-ring rounded hover:text-white" href="/about">About BrainPower</Link></li>
                   <li><Link className="focus-ring rounded hover:text-white" href="/privacy-policy">Privacy policy</Link></li>
                 </ul>

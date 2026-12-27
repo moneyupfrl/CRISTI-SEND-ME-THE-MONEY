@@ -133,6 +133,55 @@ function walk(directory) {
 walk(path.join(root, "src"));
 walk(postsDirectory);
 
+function findRenderedPage(candidates) {
+  return candidates.map((candidate) => path.join(root, candidate)).find((candidate) => fs.existsSync(candidate));
+}
+
+const homepagePath = findRenderedPage([".next/server/app/index.html", ".next/server/app/page.html"]);
+if (!homepagePath) {
+  errors.push("Missing generated homepage HTML.");
+} else {
+  const homepage = fs.readFileSync(homepagePath, "utf8");
+  if (!homepage.includes("Complete Guide Index")) {
+    errors.push("Generated homepage is missing the Complete Guide Index.");
+  }
+  for (const file of files) {
+    const slug = path.basename(file, ".md");
+    if (!homepage.includes(`href="/blog/${slug}"`)) {
+      errors.push(`Generated homepage is missing the 1-hop article link for ${slug}.`);
+    }
+  }
+}
+
+const guidesPath = findRenderedPage([".next/server/app/guides.html", ".next/server/app/guides/.html"]);
+if (!guidesPath) {
+  errors.push("Missing generated /guides directory page.");
+} else {
+  const guidesHtml = fs.readFileSync(guidesPath, "utf8");
+  if (!guidesHtml.includes(" min read")) {
+    errors.push("Generated /guides directory is missing reading times.");
+  }
+  for (const slug of expectedCategorySlugs) {
+    if (!guidesHtml.includes(`href="/category/${slug}"`)) {
+      errors.push(`Generated /guides directory is missing category hub ${slug}.`);
+    }
+  }
+  for (const file of files) {
+    const slug = path.basename(file, ".md");
+    if (!guidesHtml.includes(`href="/blog/${slug}"`)) {
+      errors.push(`Generated /guides directory is missing article ${slug}.`);
+    }
+  }
+}
+
+const indexNowKeyPath = path.join(root, "public/brainpower-indexnow-2026.txt");
+if (
+  !fs.existsSync(indexNowKeyPath) ||
+  fs.readFileSync(indexNowKeyPath, "utf8").trim() !== "brainpower-indexnow-2026"
+) {
+  errors.push("Missing or invalid IndexNow key verification file.");
+}
+
 const layoutSource = fs.readFileSync(path.join(root, "src/app/layout.tsx"), "utf8");
 if (
   !layoutSource.includes('rel="alternate"') ||
@@ -158,8 +207,10 @@ for (const file of filesToCheck) {
 for (const route of [
   "src/app/feed.xml/route.ts",
   "src/app/sitemap.ts",
+  "src/app/api/indexnow/route.ts",
   ".next/server/app/feed.xml/route.js",
   ".next/server/app/sitemap.xml/route.js",
+  ".next/server/app/api/indexnow/route.js",
 ]) {
   if (!fs.existsSync(path.join(root, route))) {
     errors.push(`Missing source or production build route: ${route}`);
@@ -170,5 +221,5 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("SEO verification passed: 52 articles, eight new 1,200+ word Make Money guides, six category hubs, metadata, rendered schemas, feed/sitemap routes, and contact-link scan.");
+  console.log("SEO verification passed: 52 articles, six category hubs, rendered homepage index and /guides directory, IndexNow verification and route, metadata, schemas, feed/sitemap routes, and contact-link scan.");
 }
